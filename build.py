@@ -473,7 +473,7 @@ APPS = {
             ("What's a good app to teach my child Serbian?", "Ježko is an iPhone app made for children aged 6 to 14 and their parents, especially families of the Serbian diaspora. Instead of isolated words, it tells one story over 100 lessons (A1 to B1), gets children speaking out loud from the first lesson and teaches both the Latin and Cyrillic alphabets. It has no ads, no account and no tracking."),
             ("Does Ježko teach the Cyrillic alphabet?", "Yes. Ježko starts with the Latin alphabet, then introduces Cyrillic one group of letters at a time. Lessons gradually switch to Cyrillic as the letters are learned, and you can choose Latin, mixed or Cyrillic display."),
             ("Can adults learn Serbian with Ježko too?", "Yes. Ježko is designed for children, but each family member can have their own profile, adults included, and progress at their own pace. Parents learning alongside their children is exactly the idea."),
-            ("Is Ježko safe for children?", "Ježko has no ads, no account, no chat and no tracking. Profile names, recordings and progress stay on your device. On a child profile, purchases, external links and sharing are behind a parental gate."),
+            ("Is Ježko safe for children?", "Ježko has no ads, no account, no chat and no tracking. Profile names, recordings and progress stay on your device. On a child profile, purchases and sharing outside the app are behind a parental gate."),
             ("Does Ježko work offline?", "Yes. The lessons and their audio are built into the app, so Ježko works without a connection. A connection is only used to buy or restore Ježko Family."),
             ("Can I learn Serbian on Duolingo?", "No. As of November 2026, Duolingo's course catalog has no Serbian course. Apps that teach Serbian include Drops and Ling, which cover many languages and, according to their App Store listings, use data to track you, and Ježko, which teaches only Serbian, to children and their families, through one story over 100 lessons, with no ads and no data collected."),
             ("Which languages does Ježko support?", "Ježko teaches Serbian, with the app and every translation available in English and in French."),
@@ -1276,7 +1276,7 @@ HOME_FAQ_EN = [
     ("Do I need an account?", "No. SuiteForge apps work immediately on first launch: no sign-up, no email, no password."),
     ("What kinds of apps does SuiteForge make?", "Focused, single-purpose iPhone apps: Health & Wellness (intermittent fasting, morning routines, step tracking), Health & Fitness (Crescendo, a strength-training log), Productivity (KeepContact, a private personal CRM) and Education (Ježko, Serbian for kids and families). Each app does one thing well and runs on-device."),
     ("Are the apps free?", "Each app is free to download, with an optional subscription that unlocks advanced features; some also offer a one-time lifetime purchase. You can use the core of every app without paying."),
-    ("Do you make apps for children?", "Yes: Ježko teaches Serbian to children aged 6 to 14 and their families. Like every SuiteForge app, it has no ads, no account and no tracking, and purchases and external links sit behind a parental gate on a child profile."),
+    ("Do you make apps for children?", "Yes: Ježko teaches Serbian to children aged 6 to 14 and their families. Like every SuiteForge app, it has no ads, no account and no tracking, and purchases and sharing outside the app sit behind a parental gate on a child profile."),
     ("How do I get help or suggest a feature?", f"Every app has a feedback option in its settings, or you can email {CONTACT} directly. We read everything."),
 ]
 
@@ -1487,13 +1487,13 @@ def build_privacy(slug):
             f"<p>{name} is designed to be used by children together with their parents. We do not collect personal data from anyone, including children: "
             f"profile names, recordings and progress are stored only on your device and are never sent to SuiteForge. {name} contains no advertising, "
             "no third-party analytics, no chat and no social features.</p>"
-            "<p>On a child profile, purchases, links that leave the app and sharing are protected by a parental gate. Purchases are made by the adult who "
+            "<p>On a child profile, purchases and sharing outside the app are protected by a parental gate. Purchases are made by the adult who "
             "holds the Apple Account; the purchase data described in section 4 relates to that account, not to the child. "
             f"If you have any question about your child's use of {name}, contact us at {mail}.</p>",
             f"<p>{name} est conçu pour être utilisé par les enfants avec leurs parents. Nous ne collectons de données personnelles sur personne, enfants compris : "
             f"les prénoms des profils, les enregistrements et les progrès sont stockés uniquement sur votre appareil et ne sont jamais envoyés à SuiteForge. {name} ne contient "
             "ni publicité, ni outil d'analyse tiers, ni messagerie, ni fonction sociale.</p>"
-            "<p>Sur un profil enfant, les achats, les liens qui sortent de l'app et le partage sont protégés par un contrôle parental. Les achats sont effectués par l'adulte "
+            "<p>Sur un profil enfant, les achats et le partage hors de l'app sont protégés par un contrôle parental. Les achats sont effectués par l'adulte "
             "titulaire du compte Apple ; les données d'achat décrites à la section 4 concernent ce compte, et non l'enfant. "
             f"Pour toute question sur l'utilisation de {name} par votre enfant, écrivez-nous à {mail}.</p>")
     else:
@@ -1578,8 +1578,8 @@ def build_terms(slug):
             f"<p>{name} est proposée à titre d'information générale et de bien-être uniquement. Ce n'est pas un dispositif médical et elle ne fournit ni avis médical, ni diagnostic, ni traitement. Consultez toujours un professionnel de santé qualifié avant de modifier votre alimentation, votre jeûne, votre activité physique ou vos habitudes de santé, en particulier si vous êtes enceinte, si vous allaitez, si vous avez moins de 18 ans ou si vous avez un problème de santé. Ne négligez jamais un avis médical à cause d'un contenu de cette app.</p>")))
     if a.get("kids"):
         sections.append((T("Use by children", "Utilisation par les enfants"), T(
-            f"<p>{name} is designed for children to use with the involvement of a parent or guardian, who accepts these Terms on their behalf. Purchases must be made by an adult; on a child profile, purchases and links that leave the app are protected by a parental gate.</p>",
-            f"<p>{name} est conçu pour être utilisé par les enfants avec l'accompagnement d'un parent ou d'un tuteur, qui accepte les présentes conditions en leur nom. Les achats doivent être effectués par un adulte ; sur un profil enfant, les achats et les liens qui sortent de l'app sont protégés par un contrôle parental.</p>")))
+            f"<p>{name} is designed for children to use with the involvement of a parent or guardian, who accepts these Terms on their behalf. Purchases must be made by an adult; on a child profile, purchases and sharing outside the app are protected by a parental gate.</p>",
+            f"<p>{name} est conçu pour être utilisé par les enfants avec l'accompagnement d'un parent ou d'un tuteur, qui accepte les présentes conditions en leur nom. Les achats doivent être effectués par un adulte ; sur un profil enfant, les achats et le partage hors de l'app sont protégés par un contrôle parental.</p>")))
         sections.append((T("Educational content", "Contenu pédagogique"), T(
             f"<p>{name} is a learning aid. We take care to make its content accurate and suitable for children, but we do not guarantee any particular level of language proficiency. Voices in the app may be synthesised.</p>",
             f"<p>{name} est une aide à l'apprentissage. Nous veillons à ce que son contenu soit exact et adapté aux enfants, mais nous ne garantissons pas l'atteinte d'un niveau de langue particulier. Les voix de l'app peuvent être des voix de synthèse.</p>")))
