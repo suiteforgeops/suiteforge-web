@@ -55,7 +55,7 @@ GUIDES = [
                  "<p>Serbia's Ministry of Education also runs free supplementary classes in Serbian for children abroad, as in Cannes, where a school opened with the support of the Serbian Embassy in Paris and a local association. Ask your embassy or consulate whether one exists near you.</p>"),
                 ("Tools that help",
                  "<p>Children's books in Serbian, cartoons and songs give the ear new words. Choose the ones your child already likes in their other language: a story they know is easier to follow.</p>"
-                 "<p>I made <a href=\"/jezko/\">Ježko</a> for my daughter, because I didn't find an app made for her: one story told over 100 lessons, in which children speak out loud from the first lesson and learn to read Latin, then Cyrillic, ten minutes a day. It's one tool among others; the most important one remains the Serbian you speak at home.</p>"),
+                 "<p>I made <a href=\"/jezko/\">Ježko</a> for my daughter, because I didn't find an app made for her: one story told over 125 lessons, in which children speak out loud from the first lesson and learn to read Latin, then Cyrillic, ten minutes a day. It's one tool among others; the most important one remains the Serbian you speak at home.</p>"),
             ],
             "faq": [
                 ("At what age should my child start learning Serbian?",
@@ -100,7 +100,7 @@ GUIDES = [
                  "<p>Le ministère serbe de l'Éducation organise aussi des cours complémentaires de serbe, gratuits, pour les enfants à l'étranger, comme à Cannes, où une école a ouvert avec le soutien de l'ambassade de Serbie à Paris et d'une association locale. Renseignez-vous auprès de l'ambassade ou du consulat pour savoir s'il en existe un près de chez vous.</p>"),
                 ("Les outils qui aident",
                  "<p>Les livres pour enfants en serbe, les dessins animés et les chansons apportent de nouveaux mots à l'oreille. Choisissez ceux que votre enfant aime déjà en français : une histoire qu'il connaît est plus facile à suivre.</p>"
-                 "<p>J'ai fait <a href=\"/fr/jezko/\">Ježko</a> pour ma fille, parce que je n'ai pas trouvé d'app faite pour elle : une histoire racontée en 100 leçons, où les enfants parlent à voix haute dès la première leçon et apprennent à lire le latin, puis le cyrillique, dix minutes par jour. C'est un outil parmi d'autres ; le plus important reste le serbe que vous parlez à la maison.</p>"),
+                 "<p>J'ai fait <a href=\"/fr/jezko/\">Ježko</a> pour ma fille, parce que je n'ai pas trouvé d'app faite pour elle : une histoire racontée en 125 leçons, où les enfants parlent à voix haute dès la première leçon et apprennent à lire le latin, puis le cyrillique, dix minutes par jour. C'est un outil parmi d'autres ; le plus important reste le serbe que vous parlez à la maison.</p>"),
             ],
             "faq": [
                 ("À quel âge commencer à apprendre le serbe à son enfant ?",
