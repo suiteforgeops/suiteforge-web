@@ -607,7 +607,7 @@ APPS = {
         "full_name": "Snoring & Breathing: Noctis",
         "category_label": "Health & Fitness",
         "schema_category": "HealthApplication",
-        "appstore_id": None,
+        "appstore_id": "6773698061",
         "status": "soon",
         # The app's lavender is for a dark night palette; links and text use its deep variant.
         "accent": "#624de3", "accent_deep": "#4a37b8", "accent_tint": "#efecff",
