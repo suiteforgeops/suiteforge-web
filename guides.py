@@ -634,5 +634,110 @@ GUIDES = [
                  "Non. Beaucoup de gens jeûnent en semaine et se relâchent le week-end, ou décalent leur fenêtre les soirs de sortie. Un rythme qu'on tient vaut mieux qu'un rythme parfait qu'on abandonne."),
             ],
         },
+    },    {
+        "id": "snoring-mouthguard",
+        "app": "noctis",
+        "published": "4 December 2026",
+        "slug": {"en": "do-snoring-mouthguards-work", "fr": "orthese-anti-ronflement"},
+        "sources": [
+            ("Ramar et al., « Clinical Practice Guideline for the Treatment of Obstructive Sleep Apnea and Snoring with Oral Appliance Therapy: An Update for 2015 » (AASM and AADSM), Journal of Clinical Sleep Medicine 11 (7), 2015",
+             "https://doi.org/10.5664/jcsm.4858"),
+            ("Vanderveken et al., « Comparison of a custom-made and a thermoplastic oral appliance for the treatment of mild sleep apnea », American Journal of Respiratory and Critical Care Medicine 178 (2), 2008",
+             "https://pubmed.ncbi.nlm.nih.gov/17673699/"),
+            ("NHS, « Snoring »",
+             "https://www.nhs.uk/conditions/snoring/"),
+            ("Assurance Maladie (ameli.fr), « Traitement des apnées-hypopnées obstructives du sommeil »",
+             "https://www.ameli.fr/assure/sante/themes/apnee-du-sommeil/traitement-apnee-sommeil"),
+            ("Assurance Maladie (ameli.fr), « Apnée du sommeil : symptômes, diagnostic et évolution »",
+             "https://www.ameli.fr/assure/sante/themes/apnee-du-sommeil/symptomes-diagnostic-evolution"),
+        ],
+        "en": {
+            "title": "Do anti-snoring mouthguards work? What research says, and how to check yours",
+            "seo_title": "Do snoring mouthguards work? What research says",
+            "desc": "Mouthguards for snoring: how they work, what research shows, custom or boil-and-bite, side effects, and how to see whether yours makes a difference.",
+            "lede": "A mandibular advancement device, often called an anti-snoring mouthguard, is one of the most common answers to snoring. Does it work? Often, yes, but not for everyone, and not every model is equal. Here is what research says, what to check first, and how to see whether yours changes your nights.",
+            "faq_title": "Questions people ask",
+            "sections": [
+                ("What the device does",
+                 "<p>Snoring is the sound of soft parts of the airway, such as the tongue, the throat or the inside of the nose, vibrating as you breathe. They relax and narrow during sleep. When the tongue partly blocks the back of the throat, the NHS lists a device worn in the mouth to bring the tongue forward among the treatments: the mandibular advancement device.</p>"
+                 "<p>It is made of two trays, one for each dental arch. By holding the lower jaw slightly forward, it keeps the tongue from falling back and widens the space between the base of the tongue and the throat.</p>"),
+                ("First, rule out sleep apnea",
+                 "<p>Snoring is common and usually harmless. But it can also be a sign of obstructive sleep apnea, where the airway closes again and again during sleep. According to the French national health insurance, loud snoring is present in 95% of people with sleep apnea.</p>"
+                 "<p>The NHS advises seeing a doctor if you feel sleepy during the day, if your breathing stops and starts while you sleep, or if you make gasping or choking noises at night, and also if your snoring has a big impact on your life or your partner's. Sleep apnea can be serious if it isn't treated, and only a sleep test can diagnose it. A mouthguard bought online for snoring should not hide it.</p>"),
+                ("What research says",
+                 "<p>In 2015, the American Academy of Sleep Medicine and the American Academy of Dental Sleep Medicine published a guideline based on a systematic review of the evidence. Their first recommendation: for adults who want treatment for snoring without sleep apnea, sleep physicians should prescribe an oral appliance rather than no therapy. For sleep apnea, they suggest a custom, adjustable appliance fitted by a qualified dentist rather than a non-custom device.</p>"
+                 "<p>The type of device matters. In a 2008 Belgian trial, 35 people with mild sleep-disordered breathing tried a custom-made device and a thermoplastic one (the “boil-and-bite” kind you mould at home), four months each. The custom-made device reduced snoring more, and its success rate was 60% against 31%. One third of the participants couldn't keep using the thermoplastic device, mainly because it didn't stay in place during the night. At the end, 82% preferred the custom-made one.</p>"),
+                ("Side effects and follow-up",
+                 "<p>The device needs healthy teeth. The French health insurance notes that it can cause pain in the jaw joints and move teeth, and calls for a check-up every six months. The 2015 guideline also recommends follow-up by a qualified dentist, to watch for dental side effects and changes in the bite.</p>"
+                 "<p>Pain, or a bite that feels different in the morning and doesn't go back to normal, is a reason to see your dentist rather than to tighten the device further on your own.</p>"),
+                ("In France: when it is covered",
+                 "<p>The Assurance Maladie describes mandibular advancement devices as a treatment for obstructive sleep apnea, made to measure and adjusted, or thermoformed directly on the teeth, and worn every night. Coverage requires prior approval requested by the prescribing doctor, at the first prescription and at each renewal. A renewal is covered after two years if the treatment has proved effective, with better symptoms and at least half as many apneas and hypopneas, and if it has been used as prescribed.</p>"),
+                ("How to see whether yours makes a difference",
+                 "<p>How you feel in the morning and what your partner hears matter. To see more clearly, compare your nights:</p>"
+                 "<ul>"
+                 "<li><strong>Several nights with, several nights without.</strong> One night varies a lot; an average over a week or two says more.</li>"
+                 "<li><strong>Same conditions.</strong> Alcohol, sleeping on your back and smoking all make snoring more likely, according to the NHS. Note your evenings, or the comparison will measure your Friday nights rather than your device.</li>"
+                 "<li><strong>Snoring is not loud breathing.</strong> A heavy, audible breath is not a snore. If a recording counts both together, the minutes say little about the device.</li>"
+                 "<li><strong>A recording is not a diagnosis.</strong> Only a sleep test, prescribed by your doctor, tells whether the device treats sleep apnea.</li>"
+                 "</ul>"),
+                ("A recorder made for this comparison",
+                 "<p><a href=\"/noctis/\">Noctis</a> is the iPhone app I made for exactly this: it keeps noisy breathing apart from snoring, and its Trends compare your nights with and without the device you tag. Snoring is measured while the app stays open with the phone face down; with the phone locked, iOS doesn't allow that analysis, so Noctis shows “not measured” rather than a reassuring zero. Noctis is coming soon to the App Store.</p>"
+                 "<p>The free version keeps your last 7 nights, with both measures; the comparison with or without is part of Premium. No account, recordings stay on your iPhone, and Noctis is not a medical device: it doesn't replace a sleep test or your dentist's follow-up.</p>"),
+            ],
+            "faq": [
+                ("Do anti-snoring mouthguards work?",
+                 "Often. The 2015 guideline of the American Academy of Sleep Medicine and the American Academy of Dental Sleep Medicine recommends an oral appliance rather than no treatment for adults who want to treat snoring without sleep apnea. Results vary from person to person, and the type of device matters."),
+                ("Custom-made or boil-and-bite?",
+                 "In a 2008 trial with 35 people, a custom-made device reduced snoring more than a thermoplastic one and succeeded in 60% of cases against 31%; a third of the participants couldn't keep using the thermoplastic device, mostly because it didn't stay in place. 82% preferred the custom-made device."),
+                ("Should I see a doctor before buying one?",
+                 "Yes, especially if you feel sleepy during the day, if someone has noticed pauses in your breathing, or if you gasp or choke at night: these can be signs of sleep apnea, which only a sleep test can diagnose. A dentist should also check your teeth and follow the device over time."),
+                ("Can an app tell whether I have sleep apnea?",
+                 "No. A recording app can show how much you snore and whether it changes with a device or a habit, but it is not a medical test. Only a sleep study prescribed by a doctor can diagnose sleep apnea."),
+            ],
+        },
+        "fr": {
+            "title": "Orthèse anti-ronflement : est-ce que ça marche, et comment le vérifier",
+            "seo_title": "Orthèse anti-ronflement : est-ce que ça marche ?",
+            "desc": "Orthèse anti-ronflement : comment elle agit, ce que dit la recherche, sur mesure ou thermoformée, effets secondaires, remboursement, et comment la tester.",
+            "lede": "L'orthèse d'avancée mandibulaire, souvent appelée gouttière anti-ronflement, est l'une des réponses les plus courantes au ronflement. Est-ce que ça marche ? Souvent, oui, mais pas pour tout le monde, et tous les modèles ne se valent pas. Voici ce que dit la recherche, ce qu'il faut vérifier d'abord, et comment voir si la vôtre change vos nuits.",
+            "faq_title": "Les questions qu'on se pose",
+            "sections": [
+                ("Ce que fait l'orthèse",
+                 "<p>Le ronflement est le bruit des parties molles des voies respiratoires, comme la langue, la gorge ou l'intérieur du nez, qui vibrent quand on respire. Elles se relâchent et se rétrécissent pendant le sommeil. Quand la langue bouche en partie le fond de la gorge, le NHS britannique cite parmi les traitements un appareil porté dans la bouche pour avancer la langue : l'orthèse d'avancée mandibulaire.</p>"
+                 "<p>Elle est faite de deux gouttières, une pour chaque arcade dentaire. En tenant la mâchoire inférieure légèrement en avant, elle empêche la langue de basculer en arrière et agrandit l'espace entre la base de la langue et le pharynx.</p>"),
+                ("D'abord, écarter l'apnée du sommeil",
+                 "<p>Le ronflement est fréquent et le plus souvent sans gravité. Mais il peut aussi être un signe d'apnée obstructive du sommeil, quand les voies respiratoires se ferment à répétition pendant la nuit. D'après l'Assurance Maladie, un ronflement sévère est constaté dans 95 % des cas d'apnée du sommeil.</p>"
+                 "<p>Le NHS conseille de consulter si vous avez sommeil dans la journée, si votre respiration s'arrête et reprend pendant votre sommeil, ou si vous haletez ou vous étouffez la nuit, et aussi si votre ronflement pèse beaucoup sur votre vie ou celle de votre conjoint. L'apnée du sommeil peut être grave si elle n'est pas traitée, et seul un examen du sommeil permet de la diagnostiquer. Une gouttière achetée en ligne pour ronfler moins ne doit pas la masquer.</p>"),
+                ("Ce que dit la recherche",
+                 "<p>En 2015, l'American Academy of Sleep Medicine et l'American Academy of Dental Sleep Medicine ont publié des recommandations fondées sur une revue systématique des études. La première : pour les adultes qui veulent traiter un ronflement sans apnée du sommeil, les médecins du sommeil devraient prescrire une orthèse plutôt que de ne rien faire. En cas d'apnée du sommeil, elles suggèrent une orthèse sur mesure et réglable, posée par un dentiste qualifié, plutôt qu'un modèle standard.</p>"
+                 "<p>Le type d'orthèse compte. Dans un essai belge publié en 2008, 35 personnes avec des troubles respiratoires du sommeil légers ont essayé une orthèse sur mesure et une orthèse thermoformable (celle qu'on moule soi-même après l'avoir chauffée), quatre mois chacune. L'orthèse sur mesure a davantage réduit le ronflement, avec un taux de succès de 60 % contre 31 %. Un tiers des participants n'ont pas pu continuer avec l'orthèse thermoformable, surtout parce qu'elle ne tenait pas en place la nuit. À la fin, 82 % préféraient l'orthèse sur mesure.</p>"),
+                ("Effets secondaires et suivi",
+                 "<p>L'orthèse demande une denture en bon état. L'Assurance Maladie indique qu'elle peut causer des douleurs des articulations de la mâchoire et des déplacements dentaires, et qu'un contrôle tous les 6 mois est nécessaire. Les recommandations de 2015 conseillent aussi un suivi par un dentiste qualifié, pour surveiller les effets sur les dents et sur l'occlusion.</p>"
+                 "<p>Une douleur, ou des dents qui ne se rejoignent plus comme avant le matin sans revenir à la normale, sont une raison de voir votre dentiste plutôt que d'avancer encore l'orthèse vous-même.</p>"),
+                ("En France : quand elle est remboursée",
+                 "<p>L'Assurance Maladie présente l'orthèse d'avancée mandibulaire comme un traitement de l'apnée obstructive du sommeil, réalisée sur mesure et ajustée, ou thermoformée directement sur les arcades dentaires, et portée toutes les nuits. La prise en charge passe par une entente préalable remplie par le médecin prescripteur, à la première prescription et à chaque renouvellement. Le renouvellement est remboursé au bout de 2 ans si le traitement a montré son efficacité, avec une amélioration des symptômes et au moins deux fois moins d'apnées et d'hypopnées, et s'il a été bien suivi.</p>"),
+                ("Comment voir si la vôtre change quelque chose",
+                 "<p>Votre forme au réveil et ce qu'entend votre conjoint comptent. Pour y voir plus clair, comparez vos nuits :</p>"
+                 "<ul>"
+                 "<li><strong>Plusieurs nuits avec, plusieurs nuits sans.</strong> Une nuit varie beaucoup ; une moyenne sur une ou deux semaines en dit plus.</li>"
+                 "<li><strong>Dans les mêmes conditions.</strong> L'alcool, dormir sur le dos et le tabac rendent le ronflement plus probable, d'après le NHS. Notez vos soirées, sinon la comparaison mesurera vos vendredis soir plutôt que votre orthèse.</li>"
+                 "<li><strong>Ronfler n'est pas respirer fort.</strong> Un souffle fort et audible n'est pas un ronflement. Si un enregistrement compte les deux ensemble, les minutes en disent peu sur l'orthèse.</li>"
+                 "<li><strong>Un enregistrement n'est pas un diagnostic.</strong> Seul un examen du sommeil, prescrit par votre médecin, dit si l'orthèse traite une apnée du sommeil.</li>"
+                 "</ul>"),
+                ("Un enregistreur fait pour cette comparaison",
+                 "<p><a href=\"/fr/noctis/\">Noctis</a> est l'app iPhone que j'ai faite exactement pour ça : elle sépare la respiration bruyante du ronflement, et ses Tendances comparent vos nuits avec et sans l'orthèse que vous notez. Le ronflement est mesuré quand l'app reste ouverte, téléphone face contre la table ; téléphone verrouillé, iOS ne permet pas cette analyse, et Noctis affiche « non mesuré » plutôt qu'un zéro rassurant. Noctis arrive bientôt sur l'App Store.</p>"
+                 "<p>La version gratuite garde vos 7 dernières nuits, avec les deux mesures ; la comparaison avec ou sans fait partie de Premium. Sans compte, les enregistrements restent sur votre iPhone, et Noctis n'est pas un dispositif médical : il ne remplace ni un examen du sommeil ni le suivi de votre dentiste.</p>"),
+            ],
+            "faq": [
+                ("Une orthèse anti-ronflement, est-ce que ça marche ?",
+                 "Souvent. Les recommandations de 2015 de l'American Academy of Sleep Medicine et de l'American Academy of Dental Sleep Medicine préconisent une orthèse plutôt qu'aucun traitement pour les adultes qui veulent traiter un ronflement sans apnée du sommeil. Les résultats varient d'une personne à l'autre, et le type d'orthèse compte."),
+                ("Sur mesure ou thermoformable ?",
+                 "Dans un essai de 2008 mené avec 35 personnes, l'orthèse sur mesure a davantage réduit le ronflement que l'orthèse thermoformable et réussi dans 60 % des cas contre 31 % ; un tiers des participants n'ont pas pu continuer avec la thermoformable, surtout parce qu'elle ne tenait pas en place. 82 % ont préféré l'orthèse sur mesure."),
+                ("Faut-il voir un médecin avant d'en acheter une ?",
+                 "Oui, surtout si vous avez sommeil dans la journée, si quelqu'un a remarqué des pauses dans votre respiration, ou si vous haletez ou vous étouffez la nuit : ce peuvent être des signes d'apnée du sommeil, que seul un examen du sommeil peut diagnostiquer. En France, l'orthèse est remboursée dans le traitement de l'apnée du sommeil, sur entente préalable du médecin. Un dentiste doit aussi vérifier vos dents et suivre l'orthèse dans le temps."),
+                ("Une app peut-elle dire si j'ai une apnée du sommeil ?",
+                 "Non. Une app d'enregistrement peut montrer combien vous ronflez et si cela change avec une orthèse ou une habitude, mais ce n'est pas un examen médical. Seul un examen du sommeil prescrit par un médecin peut diagnostiquer une apnée du sommeil."),
+            ],
+        },
     },
 ]
