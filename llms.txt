@@ -33,6 +33,7 @@ More: [Why SuiteForge](https://suiteforge.app/why/) · [LinkedIn](https://www.li
 - [FastClear](https://suiteforge.app/fastclear/): Health & Wellness. FastClear is a simple intermittent fasting timer for iPhone: correctable start time, a goal you can go past, eating window, free Live Activity, widgets. No account, Data Not Collected. Free download · optional Premium, lifetime option. App Store: https://apps.apple.com/app/id6762476052.
 - [RoutineFlow](https://suiteforge.app/routineflow/): Health & Wellness. RoutineFlow guides your morning routine step by step, out loud, and blocks distracting apps until you're done. Apple Watch, widgets, Siri. No account, no ads. Free download · Premium with a 7-day trial. App Store: https://apps.apple.com/app/id6766101143.
 - [WalkQuest](https://suiteforge.app/walkquest/): Health & Wellness. Turn your daily steps into virtual walks on real maps: Paris to Versailles, Rome, New York, the Camino. A private iPhone step counter, no account. Free download · 2 journeys free · Premium or lifetime. App Store: https://apps.apple.com/app/id6768080009.
+- [Noctis](https://suiteforge.app/noctis/): Health & Fitness. Noctis tells noisy breathing apart from snoring, on your iPhone, and compares your nights with or without a mouthguard. No account, no tracking. Free download · last 7 nights free · Premium or lifetime. Coming soon to the App Store.
 
 ## Ježko
 
@@ -189,11 +190,37 @@ Questions:
 - [Terms of Use](https://suiteforge.app/walkquest/terms/)
 - [French page](https://suiteforge.app/fr/walkquest/)
 
+## Noctis
+
+Heavy breathing is not snoring. Noctis listens to your night on your iPhone and tells you what it really heard: noisy breathing, snoring, or neither. Night after night, see whether a mouthguard, a sleeping position or a habit makes a difference.
+
+- Breathing loudly is not snoring: Noisy breathing, a regular and audible breath, is measured all night, even with the phone locked. Snoring counts only the sounds that iOS's built-in sound classifier confirms as snoring, while Noctis stays open with the phone face down.
+- “Not measured”, never a false zero: With the phone locked, iOS doesn't allow the snoring analysis. Noctis says so: snoring shows as “not measured”, and noisy breathing is still counted. You never read a reassuring zero for a night it couldn't hear.
+- With or without your mouthguard: Tag your evenings: mouthguard, alcohol, coffee, exercise, late meal. Trends then compare the nights with and without, for snoring and noisy breathing. A comparison, not a diagnosis. Premium.
+- Your morning in one look: How long you snored and breathed noisily, and their share of the night, on a chart from bedtime to waking. Replay short audio extracts of the notable moments, recorded when the phone lies face down.
+- Your breathing, hour by hour: The detailed breathing analysis shows your breathing rate and its irregularities, hour by hour, next to your notes and the evening's habits. Discover articles cover sleeping position, alcohol, oral appliances and nasal hygiene. Premium.
+- Your nights stay yours: No account, no ads, no tracking. The sound is analysed on your iPhone and recordings never leave it. If you want, Premium saves your nights to the Health app. Noctis is not a medical device.
+
+Questions:
+
+- Is Noctis free? Yes, to download and to use: the free version keeps your last 7 nights, with both measures and the audio extracts. Premium adds unlimited history, trends over several nights (including the with-or-without comparison), the detailed breathing analysis, the Discover articles and saving your nights to the Health app: a monthly subscription, a yearly subscription with a 7-day free trial, or a one-time lifetime purchase.
+- How is noisy breathing different from snoring? Noisy breathing is regular, audible breathing; snoring is the rattling sound of the airway vibrating. Counted together, they make a night look much worse than it is. Noctis keeps them apart: snoring counts only the seconds that Apple's built-in sound classifier confirms as snoring, on your iPhone.
+- Why does Noctis say “not measured”? When the phone is locked, iOS stops the sound classifier that confirms snoring. Rather than show 0, Noctis shows snoring as “not measured” for that night and keeps measuring noisy breathing. To measure snoring too, start the night and lay the phone face down without locking it: the screen turns off by itself.
+- Can Noctis tell whether my mouthguard works? It can show you whether your nights change. Tag the nights you wear it, and Trends compares the average snoring and noisy breathing per night with and without it. It is a comparison of your own nights, not a diagnosis: talk to your dentist or doctor about your device.
+- Does Noctis detect sleep apnea? No. Noctis is not a medical device and does not diagnose or treat sleep apnea or any other condition. If you are worried about your snoring, your breathing at night or daytime sleepiness, see a healthcare professional.
+- Are my recordings uploaded? No. The sound is analysed on your iPhone as it comes in and is not kept, except short extracts of notable moments, saved in the app so you can replay them. There is no account and no server: your nights stay on your device. Its App Store privacy label is “Data Not Collected”.
+- Does Noctis drain my battery? A night of listening uses about half the battery, so plug your phone in before you sleep.
+- Which languages does Noctis support? English and French.
+
+- [Privacy Policy](https://suiteforge.app/noctis/privacy/)
+- [Terms of Use](https://suiteforge.app/noctis/terms/)
+- [French page](https://suiteforge.app/fr/noctis/)
+
 ## About SuiteForge
 
 - Does SuiteForge collect my personal data? No. SuiteForge apps store everything on your device (some can also sync through your own private iCloud). There are no SuiteForge accounts, no analytics SDKs and no third-party trackers. The only data that leaves your device is the anonymous purchase information Apple and our subscription provider need to manage a subscription.
 - Do I need an account? No. SuiteForge apps work immediately on first launch: no sign-up, no email, no password.
-- What kinds of apps does SuiteForge make? Focused, single-purpose iPhone apps: Health & Wellness (intermittent fasting, morning routines, step tracking), Health & Fitness (Crescendo, a strength-training log), Productivity (KeepContact, a private personal CRM) and Education (Ježko, Serbian for kids and families). Each app does one thing well and runs on-device.
+- What kinds of apps does SuiteForge make? Focused, single-purpose iPhone apps: Health & Wellness (intermittent fasting, morning routines, step tracking), Health & Fitness (Crescendo, a strength-training log, and Noctis, a snoring and breathing recorder), Productivity (KeepContact, a private personal CRM) and Education (Ježko, Serbian for kids and families). Each app does one thing well and runs on-device.
 - Are the apps free? Each app is free to download, with an optional subscription that unlocks advanced features; some also offer a one-time lifetime purchase. You can use the core of every app without paying.
 - Do you make apps for children? Yes: Ježko teaches Serbian to children aged 6 to 14 and their families. Like every SuiteForge app, it has no ads, no account and no tracking, and purchases and sharing outside the app sit behind a parental gate on a child profile.
 - How do I get help or suggest a feature? Every app has a feedback option in its settings, or you can email suiteforgeops@gmail.com directly. We read everything.

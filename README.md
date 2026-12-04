@@ -36,9 +36,11 @@ Le site existe en **anglais** (à la racine) et en **français** (sous `/fr/`, p
 /optimize_icons.py           icône 1024 de chaque projet Xcode → <app>/icon.webp
 ```
 
-Apps : `jezko`, `keepcontact`, `crescendo`, `fastclear`, `routineflow`, `walkquest` (App Store IDs réels dans `build.py`, champ `appstore_id`).
+Apps : `jezko`, `keepcontact`, `crescendo`, `fastclear`, `routineflow`, `walkquest`, `noctis` (App Store IDs réels dans `build.py`, champ `appstore_id`).
 
 **Nouvelle app avant sa sortie** : ses pages légales peuvent être publiées seules (`LEGAL_ONLY` dans `build.py`) pour la review d'Apple ; à la sortie, l'ajouter à `ORDER` et `HOME_LAYOUT` et la retirer de `LEGAL_ONLY` (fait pour Crescendo le 11/11/2026 : captures brutes de `GymLog/ASO/Screenshots`, sans comparatif pour l'instant).
+
+**Noctis a sa landing « Coming soon » depuis le 4/12/2026** (captures brutes de `Noctis/ASO/Screenshots/EN|FR/raw-*.png`, sans comparatif ni bloc « Pourquoi »). Le jour de sa sortie : supprimer `"status"` de Noctis, mettre `ANNOUNCE = "noctis"`, relancer `python3 build.py` et pousser.
 
 **Ježko est en ligne depuis le 23/11/2026** (`appstore_id` 6822418848). Pour une prochaine app « Coming soon » : `appstore_id: None` et `"status": "soon"` (badge non cliquable, pas de barre « Get » ni de Smart App Banner) ; le jour de la sortie, renseigner `appstore_id`, supprimer `"status"`, mettre la slug dans `ANNOUNCE`, relancer `python3 build.py` et pousser.
 

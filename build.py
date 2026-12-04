@@ -601,7 +601,8 @@ APPS = {
             ("Import, export and erase", "Importing a workout history reads a file you choose, on your iPhone. Exporting creates a CSV or JSON file that you save or share yourself. Settings › Data also lets you erase all your data."),
         ],
     },
-    # Legal pages only for now (LEGAL_ONLY): the landing comes with the App Store screenshots.
+    # Landing online before release ("soon"): on release day, drop "status" and set ANNOUNCE = "noctis".
+    # Promise only what the app measures (Noctis/ASO/soumission-1.0.md): snoring only phone face down, app open.
     "noctis": {
         "name": "Noctis",
         "full_name": "Snoring & Breathing: Noctis",
@@ -619,6 +620,53 @@ APPS = {
         "storekit_native": True,
         "family_sharing": False,
         "languages": ["en", "fr"],
+        "tagline": "Honest numbers for your nights.",
+        "hero_sub": "Heavy breathing is not snoring. Noctis listens to your night on your iPhone and tells you what it really heard: noisy breathing, snoring, or neither. Night after night, see whether a mouthguard, a sleeping position or a habit makes a difference.",
+        "seo_title": "Noctis — Snoring & noisy breathing recorder for iPhone",
+        "seo_desc": "Noctis tells noisy breathing apart from snoring, on your iPhone, and compares your nights with or without a mouthguard. No account, no tracking.",
+        "home_blurb": "A night recorder that tells noisy breathing apart from snoring, and shows “not measured” rather than a false zero. Compare your nights with or without a mouthguard.",
+        "home_pills": ["Snoring vs. breathing", "Mouthguard comparison", "On-device analysis", "No account"],
+        "price_note": "Free download · last 7 nights free · Premium or lifetime",
+        "highlights": [
+            ("2 measures", "Noisy breathing and snoring, kept apart"),
+            ("Never 0", "What couldn't be measured says “not measured”"),
+            ("7 nights", "Of history free, both measures included"),
+            ("0", "Accounts, ads or trackers"),
+        ],
+        "features": [
+            ("Breathing loudly is not snoring", "Noisy breathing, a regular and audible breath, is measured all night, even with the phone locked. Snoring counts only the sounds that iOS's built-in sound classifier confirms as snoring, while Noctis stays open with the phone face down.", '<path d="M3 12h2l2-6 3 12 3-9 2 5 2-2h4"/>'),
+            ("“Not measured”, never a false zero", "With the phone locked, iOS doesn't allow the snoring analysis. Noctis says so: snoring shows as “not measured”, and noisy breathing is still counted. You never read a reassuring zero for a night it couldn't hear.", '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'),
+            ("With or without your mouthguard", "Tag your evenings: mouthguard, alcohol, coffee, exercise, late meal. Trends then compare the nights with and without, for snoring and noisy breathing. A comparison, not a diagnosis. Premium.", '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),
+            ("Your morning in one look", "How long you snored and breathed noisily, and their share of the night, on a chart from bedtime to waking. Replay short audio extracts of the notable moments, recorded when the phone lies face down.", '<circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/>'),
+            ("Your breathing, hour by hour", "The detailed breathing analysis shows your breathing rate and its irregularities, hour by hour, next to your notes and the evening's habits. Discover articles cover sleeping position, alcohol, oral appliances and nasal hygiene. Premium.", '<path d="M3 8h10a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7"/>'),
+            ("Your nights stay yours", "No account, no ads, no tracking. The sound is analysed on your iPhone and recordings never leave it. If you want, Premium saves your nights to the Health app. Noctis is not a medical device.", '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'),
+        ],
+        "steps": [
+            ("Start your night", "Tap Start, plug in your phone and lay it face down without locking it. The screen turns off by itself."),
+            ("Sleep", "Noctis listens on your iPhone. Snoring is counted after a three-minute settling period."),
+            ("Read your morning", "Snoring and noisy breathing, the night's chart and the extracts to replay. Tag the evening to compare later."),
+        ],
+        "faq": [
+            ("Is Noctis free?", "Yes, to download and to use: the free version keeps your last 7 nights, with both measures and the audio extracts. Premium adds unlimited history, trends over several nights (including the with-or-without comparison), the detailed breathing analysis, the Discover articles and saving your nights to the Health app: a monthly subscription, a yearly subscription with a 7-day free trial, or a one-time lifetime purchase."),
+            ("How is noisy breathing different from snoring?", "Noisy breathing is regular, audible breathing; snoring is the rattling sound of the airway vibrating. Counted together, they make a night look much worse than it is. Noctis keeps them apart: snoring counts only the seconds that Apple's built-in sound classifier confirms as snoring, on your iPhone."),
+            ("Why does Noctis say “not measured”?", "When the phone is locked, iOS stops the sound classifier that confirms snoring. Rather than show 0, Noctis shows snoring as “not measured” for that night and keeps measuring noisy breathing. To measure snoring too, start the night and lay the phone face down without locking it: the screen turns off by itself."),
+            ("Can Noctis tell whether my mouthguard works?", "It can show you whether your nights change. Tag the nights you wear it, and Trends compares the average snoring and noisy breathing per night with and without it. It is a comparison of your own nights, not a diagnosis: talk to your dentist or doctor about your device."),
+            ("Does Noctis detect sleep apnea?", "No. Noctis is not a medical device and does not diagnose or treat sleep apnea or any other condition. If you are worried about your snoring, your breathing at night or daytime sleepiness, see a healthcare professional."),
+            ("Are my recordings uploaded?", "No. The sound is analysed on your iPhone as it comes in and is not kept, except short extracts of notable moments, saved in the app so you can replay them. There is no account and no server: your nights stay on your device. Its App Store privacy label is “Data Not Collected”."),
+            ("Does Noctis drain my battery?", "A night of listening uses about half the battery, so plug your phone in before you sleep."),
+            ("Which languages does Noctis support?", "English and French."),
+        ],
+        # The microphone is the one permission Noctis can't do without: the privacy checklist says so.
+        "perm_check": ("Only the microphone is needed, during the nights you start", "Seul le micro est nécessaire, pendant les nuits que vous lancez"),
+        "hero_shot_alt": "Noctis session summary for Thursday, December 3: the night's chart, 20 seconds of snoring and 48 minutes of noisy breathing",
+        "shots_w": 620, "shots_h": 1348,
+        "shots": [
+            ("shot-1.webp", "Noctis night with the phone locked: snoring shown as not measured, 1h05 of noisy breathing"),
+            ("shot-2.webp", "Noctis Trends, With or without mouthguard: 55% less snoring and 35% less noisy breathing on the nights with it"),
+            ("shot-3.webp", "Noctis Trends, Weeks view: snoring and noisy breathing week by week"),
+            ("shot-4.webp", "Noctis Breathing tab: breathing hour by hour, notes and the evening's habits"),
+            ("shot-5.webp", "Noctis Discover: articles on sleeping position, alcohol, oral appliances and the nose"),
+        ],
         "permissions": [
             ("Microphone", "Noctis uses the microphone only during a night you start, to measure noisy breathing and, while the app stays open with the phone face down, snoring. The sound is analysed on your iPhone as it comes in and is not kept, except short audio extracts of notable moments (only when the phone lies face down), saved in the app so you can replay them. No sound is ever uploaded. Without the microphone, Noctis cannot measure your night."),
             ("Apple Health (optional, Premium)", "If you turn on Health sync in Settings, Noctis asks for permission to save each night's sleep period and average breathing rate to Apple Health, and to read your sleep analysis. This version of Noctis does not read any Health data. This data stays in Apple Health on your devices and is never sent to SuiteForge."),
@@ -632,10 +680,10 @@ APPS = {
 }
 
 # Page order of the apps (footer, sitemap, "more apps") and the home page bento.
-ORDER = ["jezko", "keepcontact", "crescendo", "fastclear", "routineflow", "walkquest"]
+ORDER = ["jezko", "keepcontact", "crescendo", "fastclear", "routineflow", "walkquest", "noctis"]
 # Apps with their legal pages online but no landing yet (privacy and terms needed for App Review).
-LEGAL_ONLY = ["noctis"]
-HOME_LAYOUT = [("jezko", "feature"), ("keepcontact", "half"), ("fastclear", "half"), ("crescendo", "feature"), ("routineflow", "half"), ("walkquest", "half")]
+LEGAL_ONLY = []
+HOME_LAYOUT = [("jezko", "feature"), ("keepcontact", "half"), ("fastclear", "half"), ("crescendo", "feature"), ("routineflow", "half"), ("walkquest", "half"), ("noctis", "feature")]
 HOME_FAN = ["keepcontact", "jezko", "fastclear"]
 # Home banner: the app just released (empty: the next "coming soon" app). Change it at each launch.
 ANNOUNCE = "jezko"   # released 23/11/2026
@@ -1173,7 +1221,7 @@ def build_landing(slug):
     else:
         getbar = ""
         cta_title = T(f"{name} is coming to the App Store.", f"{name} arrive bientôt sur l'App Store.")
-        cta_text = T("Very soon on iPhone. No account, no ads, and your family's data stays at home.", "Très bientôt sur iPhone. Sans compte, sans publicité, et les données de votre famille restent à la maison.")
+        cta_text = T("Very soon on iPhone. No account, no ads, and your data stays on your device.", "Très bientôt sur iPhone. Sans compte, sans publicité, et vos données restent sur votre appareil.")
 
     reviewed = iso(a["compare"]["checked"]) if a.get("compare") else None
     jsonld = [app_jsonld(slug), webpage_jsonld(key, a["seo_title"], f"{page_url(key)}#app", reviewed), faq_jsonld(a["faq"]),
@@ -1234,7 +1282,7 @@ def build_landing(slug):
         <p class="reveal" style="margin-top:16px;max-width:46ch;">{T(f"No SuiteForge account. No analytics. No advertising trackers. Here is exactly what {name} can access, and why.", f"Pas de compte SuiteForge. Pas d'outil d'analyse. Pas de pisteur publicitaire. Voici exactement ce à quoi {name} peut accéder, et pourquoi.")}</p>
         <ul class="checks reveal">
           <li>{svg("check", "3")} {T("No ads, no analytics, no trackers", "Ni publicité, ni analyse, ni pisteur")}</li>
-          <li>{svg("check", "3")} {T("Every permission is optional", "Chaque autorisation est facultative")}</li>
+          <li>{svg("check", "3")} {T(*a.get("perm_check", ("Every permission is optional", "Chaque autorisation est facultative")))}</li>
           <li>{svg("check", "3")} {T("Nothing stored on our servers", "Rien n'est stocké sur nos serveurs")}</li>
         </ul>
         <p class="faint reveal" style="margin-top:26px;">{T("Full details in the", "Tous les détails dans la")} <a class="link" href="{page_path(("legal", slug, "privacy"))}">{T(f"{name} Privacy Policy", f"politique de confidentialité de {name}")}</a>.</p>
@@ -1274,7 +1322,7 @@ def build_landing(slug):
 HOME_FAQ_EN = [
     ("Does SuiteForge collect my personal data?", "No. SuiteForge apps store everything on your device (some can also sync through your own private iCloud). There are no SuiteForge accounts, no analytics SDKs and no third-party trackers. The only data that leaves your device is the anonymous purchase information Apple and our subscription provider need to manage a subscription."),
     ("Do I need an account?", "No. SuiteForge apps work immediately on first launch: no sign-up, no email, no password."),
-    ("What kinds of apps does SuiteForge make?", "Focused, single-purpose iPhone apps: Health & Wellness (intermittent fasting, morning routines, step tracking), Health & Fitness (Crescendo, a strength-training log), Productivity (KeepContact, a private personal CRM) and Education (Ježko, Serbian for kids and families). Each app does one thing well and runs on-device."),
+    ("What kinds of apps does SuiteForge make?", "Focused, single-purpose iPhone apps: Health & Wellness (intermittent fasting, morning routines, step tracking), Health & Fitness (Crescendo, a strength-training log, and Noctis, a snoring and breathing recorder), Productivity (KeepContact, a private personal CRM) and Education (Ježko, Serbian for kids and families). Each app does one thing well and runs on-device."),
     ("Are the apps free?", "Each app is free to download, with an optional subscription that unlocks advanced features; some also offer a one-time lifetime purchase. You can use the core of every app without paying."),
     ("Do you make apps for children?", "Yes: Ježko teaches Serbian to children aged 6 to 14 and their families. Like every SuiteForge app, it has no ads, no account and no tracking, and purchases and sharing outside the app sit behind a parental gate on a child profile."),
     ("How do I get help or suggest a feature?", f"Every app has a feedback option in its settings, or you can email {CONTACT} directly. We read everything."),
@@ -1322,8 +1370,8 @@ def home_card(slug, layout, i):
 def build_home():
     key = "home"
     title = T("SuiteForge — Privacy-first iPhone apps for a calmer life", "SuiteForge : apps iPhone privées pour une vie plus sereine")
-    desc = T("Privacy-first iPhone apps for health, fitness, habits, relationships and learning: FastClear, RoutineFlow, WalkQuest, Crescendo, KeepContact and Ježko. No accounts, no tracking.",
-             "Apps iPhone respectueuses de la vie privée : santé, sport, habitudes, relations et apprentissage. FastClear, RoutineFlow, WalkQuest, Crescendo, KeepContact et Ježko. Sans compte.")
+    desc = T("Privacy-first iPhone apps for health, sleep, habits and learning: FastClear, RoutineFlow, WalkQuest, Crescendo, KeepContact, Ježko and Noctis. No accounts.",
+             "Apps iPhone respectueuses de la vie privée : santé, sommeil, habitudes. FastClear, RoutineFlow, WalkQuest, Crescendo, KeepContact, Ježko et Noctis. Sans compte.")
     canonical = page_url(key)
     # Banner above the title: the latest release (ANNOUNCE), else the next app to come.
     new = ANNOUNCE if ANNOUNCE in ORDER else next((s for s in ORDER if APPS[s].get("status") == "soon"), None)

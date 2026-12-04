@@ -78,6 +78,16 @@ OG = {
         "sub": "Gym log & progressive overload coach",
         "chips": ["Apple Watch", "No account", "Data Not Collected"],
     },
+    "noctis": {
+        "bg": (22, 21, 51),            # #161533 — the app's night top colour
+        "glow": (148, 133, 254),       # #9485FE — lavender accent
+        "soft": (220, 216, 250),
+        "shot": "screenshots/source/en/1 home nuit.png",
+        "name": "Noctis",
+        "title": ["Snoring or just", "loud breathing?"],
+        "sub": "Snoring & breathing recorder for iPhone",
+        "chips": ["2 measures", "No account", "On your iPhone"],
+    },
 }
 
 # Home page: the house brand (sage) and the app icons
@@ -85,7 +95,7 @@ HOUSE = {
     "bg": (60, 86, 72),                # #3C5648 — site accent-deep
     "glow": (127, 168, 145),
     "soft": (220, 232, 224),
-    "apps": ["jezko", "keepcontact", "crescendo", "fastclear", "routineflow", "walkquest"],
+    "apps": ["jezko", "keepcontact", "crescendo", "fastclear", "routineflow", "walkquest", "noctis"],
     "name": "SuiteForge",
     "title": ["Apps for a calmer,", "quieter life."],
     "sub": "Privacy-first iPhone apps",
@@ -107,6 +117,8 @@ OG_FR = {
                   "sub": "Défis de marche et voyages virtuels", "chips": ["7 vrais voyages", "Sans compte", "Sans pistage"]},
     "crescendo": {"shot": "screenshots/source/fr/1. Today FR.png", "title": ["La bonne charge", "à chaque série."],
                   "sub": "Carnet de musculation et surcharge progressive", "chips": ["Apple Watch", "Sans compte", "Données non collectées"]},
+    "noctis": {"shot": "screenshots/source/fr/1 home nuit.png", "title": ["Ronfler, ou juste", "respirer fort ?"],
+               "sub": "Ronflement et respiration la nuit", "chips": ["2 mesures", "Sans compte", "Sur votre iPhone"]},
 }
 HOUSE_FR = {"title": ["Des apps pour une", "vie plus sereine."], "sub": "Apps iPhone respectueuses de la vie privée",
             "chips": ["Sans compte", "Sans pistage", "Sur votre iPhone"]}
@@ -205,11 +217,12 @@ def build_house(c, out="og-suiteforge.png"):
     img.alpha_composite(glow.filter(ImageFilter.GaussianBlur(110)))
 
     # App icons: rows of 3, a shorter last row centred, with soft shadows
-    size, gap = 128, 26
-    gx = 1200 - 72 - 3 * size - 2 * gap
-    gy = (H - 2 * size - gap) // 2
-    spots = []
     n = len(c["apps"])
+    rows = -(-n // 3)
+    size, gap = (128, 26) if rows <= 2 else (112, 22)   # three rows from the 7th app on
+    gx = 1200 - 72 - 3 * size - 2 * gap
+    gy = (H - rows * size - (rows - 1) * gap) // 2
+    spots = []
     for i, slug in enumerate(c["apps"]):
         row, col = divmod(i, 3)
         in_row = min(3, n - row * 3)
