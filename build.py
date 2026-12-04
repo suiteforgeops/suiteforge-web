@@ -624,6 +624,32 @@ APPS = {
         "hero_sub": "Heavy breathing is not snoring. Noctis listens to your night on your iPhone and tells you what it really heard: noisy breathing, snoring, or neither. Night after night, see whether a mouthguard, a sleeping position or a habit makes a difference.",
         "seo_title": "Noctis — Snoring & noisy breathing recorder for iPhone",
         "seo_desc": "Noctis tells noisy breathing apart from snoring, on your iPhone, and compares your nights with or without a mouthguard. No account, no tracking.",
+        "compare": {
+            "checked": "4 December 2026",
+            "rivals": ["SnoreLab (iRonfle)", "Noxogy", "Do I Snore or Grind"],
+            "rows": [
+                ("Data used to track you across other companies' apps and websites", [
+                    ("good", "None"), ("bad", "Identifiers, usage data"), ("good", "None"), ("good", "None")]),
+                ("Data linked to your identity", [
+                    ("good", "None: Data Not Collected"), ("bad", "Contact info, health & fitness, identifiers, user content"),
+                    ("bad", "User content"), ("bad", "Contact info")]),
+                ("Data collected but not linked to you", [
+                    ("good", "None"), ("info", "Diagnostics, usage data"), ("info", "Diagnostics, usage data"), ("info", "Diagnostics, usage data")]),
+                ("Advertising, in the App Store age rating", [
+                    ("good", "No"), ("bad", "Contains advertising"), ("good", "Not declared"), ("good", "Not declared")]),
+                ("In-app purchases listed", [
+                    ("info", "Monthly, yearly with free trial, or lifetime"), ("info", "$5.99 to $59.99"), ("info", "$3.99 to $23.99"), ("good", "None")]),
+                ("Apple Watch app", [
+                    ("bad", "No"), ("bad", "No"), ("good", "Yes"), ("bad", "No")]),
+                ("iPad app", [
+                    ("bad", "No"), ("good", "Yes"), ("good", "Yes"), ("good", "Yes")]),
+                ("App languages", [
+                    ("info", "English, French"), ("good", "17 languages"), ("good", "10 languages"), ("good", "8 languages")]),
+            ],
+            "summary": "According to their App Store privacy labels, SnoreLab (called iRonfle in France) uses identifiers and usage data to track you across other companies' apps and websites, links health and fitness data, contact info, identifiers and user content to your identity, and declares advertising in its age rating. Noxogy links user content to your identity and Do I Snore or Grind links contact info; all three collect diagnostics and usage data. Noctis collects no data. In exchange, the three others also run on iPad and come in many more languages, Noxogy has an Apple Watch app, and Do I Snore or Grind lists no in-app purchase.",
+            "source": "Noctis is not on the App Store yet: its column reflects how the app is built and its privacy policy.",
+            "note": "SnoreLab is the best-known snoring app, with years of nights behind it. Noctis does one thing differently: it keeps noisy breathing apart from snoring, and keeps your nights on your iPhone.",
+        },
         "home_blurb": "A night recorder that tells noisy breathing apart from snoring, and shows “not measured” rather than a false zero. Compare your nights with or without a mouthguard.",
         "home_pills": ["Snoring vs. breathing", "Mouthguard comparison", "On-device analysis", "No account"],
         "price_note": "Free download · last 7 nights free · Premium or lifetime",
@@ -651,6 +677,7 @@ APPS = {
             ("How is noisy breathing different from snoring?", "Noisy breathing is regular, audible breathing; snoring is the rattling sound of the airway vibrating. Counted together, they make a night look much worse than it is. Noctis keeps them apart: snoring counts only the seconds that Apple's built-in sound classifier confirms as snoring, on your iPhone."),
             ("Why does Noctis say “not measured”?", "When the phone is locked, iOS stops the sound classifier that confirms snoring. Rather than show 0, Noctis shows snoring as “not measured” for that night and keeps measuring noisy breathing. To measure snoring too, start the night and lay the phone face down without locking it: the screen turns off by itself."),
             ("Can Noctis tell whether my mouthguard works?", "It can show you whether your nights change. Tag the nights you wear it, and Trends compares the average snoring and noisy breathing per night with and without it. It is a comparison of your own nights, not a diagnosis: talk to your dentist or doctor about your device."),
+            ("How is Noctis different from SnoreLab (iRonfle)?", "Noctis keeps noisy breathing apart from snoring, and shows “not measured” rather than 0 when the phone was locked. According to their App Store privacy labels, Noctis collects no data, while SnoreLab uses data to track you across other companies' apps and websites and links health and fitness data to your identity. SnoreLab runs on iPad, comes in 17 languages and has many more nights behind it; Noctis is iPhone only, in English and French."),
             ("Does Noctis detect sleep apnea?", "No. Noctis is not a medical device and does not diagnose or treat sleep apnea or any other condition. If you are worried about your snoring, your breathing at night or daytime sleepiness, see a healthcare professional."),
             ("Are my recordings uploaded?", "No. The sound is analysed on your iPhone as it comes in and is not kept, except short extracts of notable moments, saved in the app so you can replay them. There is no account and no server: your nights stay on your device. Its App Store privacy label is “Data Not Collected”."),
             ("Does Noctis drain my battery?", "A night of listening uses about half the battery, so plug your phone in before you sleep."),
