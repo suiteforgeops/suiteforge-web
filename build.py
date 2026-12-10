@@ -420,13 +420,13 @@ APPS = {
         "tagline": "Serbian for your family, 10 minutes a day.",
         "hero_sub": "Your child understands baka and deka but doesn't dare answer? Ježko turns Serbian into a daily ritual: one story, one hedgehog, ten minutes. Children follow Milena's summer in Serbia, speak from the very first lesson and learn to read both alphabets.",
         "seo_title": "Ježko: Learn Serbian for kids & families — iPhone app",
-        "seo_desc": "Ježko teaches Serbian to kids and families through one story in 125 lessons. Speak out loud, read Latin and Cyrillic, 10 minutes a day. No account, no ads.",
+        "seo_desc": "Ježko teaches Serbian to kids and families through one story in 150 lessons. Speak out loud, read Latin and Cyrillic, 10 minutes a day. No account, no ads.",
         "compare": {
             "checked": "11 November 2026",
             "rivals": ["Duolingo", "Drops", "Ling"],
             "rows": [
                 ("Serbian course", [
-                    ("good", "Yes: 125 lessons, A1 to B1"), ("bad", "No"), ("good", "Yes"), ("good", "Yes")]),
+                    ("good", "Yes: 150 lessons, A1 to B1"), ("bad", "No"), ("good", "Yes"), ("good", "Yes")]),
                 ("Data used to track you across other companies' apps and websites", [
                     ("good", "None"), ("bad", "Purchases, location, contact info, user content, identifiers, usage, diagnostics, other data"), ("bad", "Contact info, identifiers, usage"), ("bad", "Purchases, contact info, identifiers, usage, diagnostics")]),
                 ("Data linked to your identity", [
@@ -434,12 +434,12 @@ APPS = {
                 ("Other languages to learn", [
                     ("bad", "No, Serbian only"), ("good", "Yes, 40+"), ("good", "Yes"), ("good", "Yes")]),
             ],
-            "summary": "Duolingo does not offer a Serbian course. Drops and Ling do, as part of many languages, but according to their App Store privacy labels both use data to track you across other companies' apps and websites and link data to your identity, as does Duolingo. Ježko teaches only Serbian, through one story told over 125 lessons for children and their families, with no ads, no account and no data collected.",
+            "summary": "Duolingo does not offer a Serbian course. Drops and Ling do, as part of many languages, but according to their App Store privacy labels both use data to track you across other companies' apps and websites and link data to your identity, as does Duolingo. Ježko teaches only Serbian, through one story told over 150 lessons for children and their families, with no ads, no account and no data collected.",
             "source": "Ježko is not on the App Store yet: its column reflects how the app is built and its privacy policy. Duolingo's courses: Duolingo's public course catalog.",
             "note": "The big apps teach dozens of languages to everyone. Ježko teaches one, Serbian, to children and their families, through a story.",
         },
-        "home_blurb": "Serbian for kids and families, 10 minutes a day. Follow Milena's summer at her grandparents' in Serbia over 125 lessons, speak from day one, and learn to read both alphabets.",
-        "home_pills": ["125 lessons · A1 → B1", "Latin & Cyrillic", "Up to 5 profiles", "No ads"],
+        "home_blurb": "Serbian for kids and families, 10 minutes a day. Follow Milena's summer at her grandparents' in Serbia over 150 lessons, speak from day one, and learn to read both alphabets.",
+        "home_pills": ["150 lessons · A1 → B1", "Latin & Cyrillic", "Up to 5 profiles", "No ads"],
         "price_note": "First 7 lessons free · English & French",
         "updated": "29 October 2026",
         "icloud": False,
@@ -450,13 +450,13 @@ APPS = {
         "kids": True,
         "languages": ["en", "fr"],
         "highlights": [
-            ("125 lessons", "One story, A1 to B1, and more to come"),
+            ("150 lessons", "One story, A1 to B1, and more to come"),
             ("10 min", "A day: one short, complete session"),
             ("2 alphabets", "Latin first, then Cyrillic"),
             ("5 profiles", "Children aged 6–14 and adults"),
         ],
         "features": [
-            ("A real story, 125 lessons", "Milena is 10, half French, half Serbian. This summer she visits her grandparents in Serbia with Ježko, a garden hedgehog who woke up in her backpack. From A1 to B1, children learn the words they actually need: the market, the slava, the village.", '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h7M9 12h5"/>'),
+            ("A real story, 150 lessons", "Milena is 10, half French, half Serbian. This summer she visits her grandparents in Serbia with Ježko, a garden hedgehog who woke up in her backpack. From A1 to B1, children learn the words they actually need: the market, the slava, the village.", '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h7M9 12h5"/>'),
             ("Speak from day one", "Listen, repeat each line, record yourself and compare with the model, without judgement. In Challenge mode, stars for every word recognised, right on the iPhone. And a voice journal to send to baka.", '<path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'),
             ("Play Milena", "Act out the story: the family gives you your cues, you answer with Milena's lines. From lesson 50, “Sad ti!” (your turn) asks you to say earlier sentences in Serbian, from memory.", '<path d="M4 5h11a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-4 3v-3H4z"/><path d="M17 9h3v8h-1v3l-4-3h-4"/>'),
             ("Read both alphabets", "Latin first, then Cyrillic, one group of letters at a time. Lessons switch to Cyrillic as your child learns the letters, so reading grows with the story.", '<path d="M4 19l5-14 5 14M6 14h6"/><path d="M15 5h5M17.5 5v14M15 19h5"/>'),
@@ -469,13 +469,13 @@ APPS = {
             ("Hear the progress", "Words come back at the right time. The parent area shows what was learned and said out loud this week."),
         ],
         "faq": [
-            ("Is Ježko free?", "The first 7 lessons are free, with the Latin alphabet and the first group of Cyrillic letters, for one profile. Ježko Family unlocks all 125 lessons and up to 5 profiles: a monthly subscription, a yearly subscription with a 7-day free trial, or a one-time lifetime purchase. All three can be shared through Family Sharing. If you already speak some Serbian, the level test finds where to start, and the 7 free lessons start there."),
-            ("What's a good app to teach my child Serbian?", "Ježko is an iPhone app made for children aged 6 to 14 and their parents, especially families of the Serbian diaspora. Instead of isolated words, it tells one story over 125 lessons (A1 to B1), gets children speaking out loud from the first lesson and teaches both the Latin and Cyrillic alphabets. It has no ads, no account and no tracking."),
+            ("Is Ježko free?", "The first 7 lessons are free, with the Latin alphabet and the first group of Cyrillic letters, for one profile. Ježko Family unlocks all 150 lessons and up to 5 profiles: a monthly subscription, a yearly subscription with a 7-day free trial, or a one-time lifetime purchase. All three can be shared through Family Sharing. If you already speak some Serbian, the level test finds where to start, and the 7 free lessons start there."),
+            ("What's a good app to teach my child Serbian?", "Ježko is an iPhone app made for children aged 6 to 14 and their parents, especially families of the Serbian diaspora. Instead of isolated words, it tells one story over 150 lessons (A1 to B1), gets children speaking out loud from the first lesson and teaches both the Latin and Cyrillic alphabets. It has no ads, no account and no tracking."),
             ("Does Ježko teach the Cyrillic alphabet?", "Yes. Ježko starts with the Latin alphabet, then introduces Cyrillic one group of letters at a time. Lessons gradually switch to Cyrillic as the letters are learned, and you can choose Latin, mixed or Cyrillic display."),
             ("Can adults learn Serbian with Ježko too?", "Yes. Ježko is designed for children, but each family member can have their own profile, adults included, and progress at their own pace. Parents learning alongside their children is exactly the idea."),
             ("Is Ježko safe for children?", "Ježko has no ads, no account, no chat and no tracking. Profile names, recordings and progress stay on your device. On a child profile, purchases and sharing outside the app are behind a parental gate."),
             ("Does Ježko work offline?", "Yes. The lessons and their audio are built into the app, so Ježko works without a connection. A connection is only used to buy or restore Ježko Family."),
-            ("Can I learn Serbian on Duolingo?", "No. As of November 2026, Duolingo's course catalog has no Serbian course. Apps that teach Serbian include Drops and Ling, which cover many languages and, according to their App Store listings, use data to track you, and Ježko, which teaches only Serbian, to children and their families, through one story over 125 lessons, with no ads and no data collected."),
+            ("Can I learn Serbian on Duolingo?", "No. As of November 2026, Duolingo's course catalog has no Serbian course. Apps that teach Serbian include Drops and Ling, which cover many languages and, according to their App Store listings, use data to track you, and Ježko, which teaches only Serbian, to children and their families, through one story over 150 lessons, with no ads and no data collected."),
             ("Which languages does Ježko support?", "Ježko teaches Serbian, with the app and every translation available in English and in French."),
         ],
         "permissions": [
