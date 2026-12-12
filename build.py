@@ -441,8 +441,10 @@ APPS = {
         "home_blurb": "Serbian for kids and families, 10 minutes a day. Follow Milena's summer at her grandparents' in Serbia over 150 lessons, speak from day one, and learn to read both alphabets.",
         "home_pills": ["150 lessons · A1 → B1", "Latin & Cyrillic", "Up to 5 profiles", "No ads"],
         "price_note": "First 7 lessons free · English & French",
-        "updated": "29 October 2026",
-        "icloud": False,
+        "updated": "12 December 2026",
+        # iCloud sync (private CloudKit database), on by default with a switch in the parent space (Spec/Synchro_iCloud.md).
+        "icloud": True,
+        "icloud_default_on": True,
         "lifetime": True,
         # Purchases checked on the device with StoreKit 2 (SuiteForgeKit): no RevenueCat (TD-025).
         "storekit_native": True,
@@ -473,18 +475,20 @@ APPS = {
             ("What's a good app to teach my child Serbian?", "Ježko is an iPhone app made for children aged 6 to 14 and their parents, especially families of the Serbian diaspora. Instead of isolated words, it tells one story over 150 lessons (A1 to B1), gets children speaking out loud from the first lesson and teaches both the Latin and Cyrillic alphabets. It has no ads, no account and no tracking."),
             ("Does Ježko teach the Cyrillic alphabet?", "Yes. Ježko starts with the Latin alphabet, then introduces Cyrillic one group of letters at a time. Lessons gradually switch to Cyrillic as the letters are learned, and you can choose Latin, mixed or Cyrillic display."),
             ("Can adults learn Serbian with Ježko too?", "Yes. Ježko is designed for children, but each family member can have their own profile, adults included, and progress at their own pace. Parents learning alongside their children is exactly the idea."),
-            ("Is Ježko safe for children?", "Ježko has no ads, no account, no chat and no tracking. Profile names, recordings and progress stay on your device. On a child profile, purchases and sharing outside the app are behind a parental gate."),
+            ("Is Ježko safe for children?", "Ježko has no ads, no account, no chat and no tracking. Profile names, recordings and progress stay on your devices and in your private iCloud, never with SuiteForge. On a child profile, purchases and sharing outside the app are behind a parental gate."),
             ("Does Ježko work offline?", "Yes. The lessons and their audio are built into the app, so Ježko works without a connection. A connection is only used to buy or restore Ježko Family."),
             ("Can I learn Serbian on Duolingo?", "No. As of November 2026, Duolingo's course catalog has no Serbian course. Apps that teach Serbian include Drops and Ling, which cover many languages and, according to their App Store listings, use data to track you, and Ježko, which teaches only Serbian, to children and their families, through one story over 150 lessons, with no ads and no data collected."),
             ("Which languages does Ježko support?", "Ježko teaches Serbian, with the app and every translation available in English and in French."),
         ],
         "permissions": [
-            ("Microphone (optional)", "Used only when the learner taps the microphone button, to record a line and compare it with the model, or to say a sentence in Challenge mode. Recordings are stored on your device and are never uploaded. You can refuse and keep using the app: any spoken step can be skipped."),
+            ("Microphone (optional)", "Used only when the learner taps the microphone button, to record a line and compare it with the model, or to say a sentence in Challenge mode. Recordings are stored on your device and are never sent to SuiteForge; only the ones you keep as keepsakes are also kept in your private iCloud. You can refuse and keep using the app: any spoken step can be skipped."),
             ("Speech recognition (optional)", "In Challenge mode, Ježko recognises the words you say to award stars. Recognition runs entirely on your iPhone, with Apple's on-device speech framework. Your voice and the recognised words are never sent to SuiteForge, to Apple or to any third party, and Ježko uses no third-party AI service."),
             ("Notifications (optional)", "A daily reminder for the lesson, if you turn it on. It is scheduled locally on your iPhone."),
         ],
         "privacy_extra": [
-            ("Profiles and recordings", "Profile names, progress, review cards and voice recordings are stored only on your device. They are never sent to SuiteForge. A recording leaves your device only if you choose to share it yourself, through the iOS share sheet (on a child profile, behind a parental gate)."),
+            ("Profiles and progress", "Profile names, progress, review cards, rewards, questions and holidays are stored on your device and, when iCloud sync is on, in your private iCloud. They are never sent to SuiteForge."),
+            ("Voice recordings", "Voice recordings stay on the device where they were made. Only the ones you keep as keepsakes (the star in the voice journal) are also kept in your private iCloud, so you find them on your other devices. A recording leaves your devices and your iCloud only if you choose to share it yourself, through the iOS share sheet (on a child profile, behind a parental gate)."),
+            ("iCloud sync", "Sync is on by default when you are signed in to iCloud. You can turn it off in the app's parent space (Settings on an adult profile); the change applies the next time {name} opens. The review history and the app's settings always stay on the device. “Delete everything” in {name} also erases profiles and progress from your iCloud, and so from all your devices. You can also remove {name}'s iCloud data in iOS Settings › your name › iCloud."),
         ],
         "hero_shot_alt": "Ježko Today screen: a Zdravo! greeting from the hedgehog, lesson 24 ready to start and a 12-day streak",
         "shots_type": "brut",
@@ -1542,7 +1546,12 @@ def build_privacy(slug):
     a = A(slug)
     name = esc(a["name"])
     mail = f'<a href="mailto:{CONTACT}">{CONTACT}</a>'
-    if a.get("icloud", True):
+    if a.get("icloud_default_on"):
+        short_storage = T(f"{name} stores your data on your device and, when iCloud sync is on (the default if you are signed in to iCloud), in your own private iCloud, which SuiteForge cannot access.",
+                          f"{name} enregistre vos données sur votre appareil et, quand la synchro iCloud est active (c'est le cas d'office si vous êtes connecté à iCloud), dans votre propre iCloud privé, auquel SuiteForge n'a pas accès.")
+        storage = T(f"Everything you create in {name} is stored locally on your device using Apple's on-device frameworks. When iCloud sync is on, which is the default if you are signed in to iCloud, this data is also kept in the private database of your own iCloud account (Apple's CloudKit), so you find it on your other devices signed in to the same Apple Account. SuiteForge cannot access it. You can turn sync off at any time in the app. We do not operate any server that stores your personal content.",
+                    f"Tout ce que vous créez dans {name} est enregistré localement sur votre appareil, avec les outils d'Apple prévus à cet effet. Quand la synchro iCloud est active, ce qui est le cas d'office si vous êtes connecté à iCloud, ces données sont aussi gardées dans la base privée de votre propre compte iCloud (CloudKit d'Apple), pour les retrouver sur vos autres appareils connectés au même compte Apple. SuiteForge n'y a pas accès. Vous pouvez couper la synchro à tout moment dans l'app. Nous n'exploitons aucun serveur qui stocke votre contenu personnel.")
+    elif a.get("icloud", True):
         short_storage = T(f"{name} stores your data on your device, optionally synced through your own private iCloud.",
                           f"{name} enregistre vos données sur votre appareil, avec une synchronisation facultative via votre propre iCloud privé.")
         storage = T(f"Everything you create in {name} is stored locally on your device using Apple's on-device frameworks. If you enable iCloud, this data may sync through your own private Apple iCloud account, which SuiteForge cannot access. We do not operate any server that stores your personal content.",
@@ -1558,15 +1567,18 @@ def build_privacy(slug):
     extra = "".join(f"\n  <h3>{esc(t)}</h3>\n  <p>{esc(d.format(name=a['name']))}</p>" for t, d in a.get("privacy_extra", []))
     perms = "".join(f"<h3>{esc(p)}</h3><p>{esc(d)}</p>" for p, d in a["permissions"])
     if a.get("kids"):
+        icloud_kids = a.get("icloud", True)
+        where_en = "on your devices and, with iCloud sync, in your private iCloud" if icloud_kids else "only on your device"
+        where_fr = "sur vos appareils et, avec la synchro iCloud, dans votre iCloud privé" if icloud_kids else "uniquement sur votre appareil"
         children = T(
             f"<p>{name} is designed to be used by children together with their parents. We do not collect personal data from anyone, including children: "
-            f"profile names, recordings and progress are stored only on your device and are never sent to SuiteForge. {name} contains no advertising, "
+            f"profile names, recordings and progress are stored {where_en} and are never sent to SuiteForge. {name} contains no advertising, "
             "no third-party analytics, no chat and no social features.</p>"
             "<p>On a child profile, purchases and sharing outside the app are protected by a parental gate. Purchases are made by the adult who "
             "holds the Apple Account; the purchase data described in section 4 relates to that account, not to the child. "
             f"If you have any question about your child's use of {name}, contact us at {mail}.</p>",
             f"<p>{name} est conçu pour être utilisé par les enfants avec leurs parents. Nous ne collectons de données personnelles sur personne, enfants compris : "
-            f"les prénoms des profils, les enregistrements et les progrès sont stockés uniquement sur votre appareil et ne sont jamais envoyés à SuiteForge. {name} ne contient "
+            f"les prénoms des profils, les enregistrements et les progrès sont stockés {where_fr} et ne sont jamais envoyés à SuiteForge. {name} ne contient "
             "ni publicité, ni outil d'analyse tiers, ni messagerie, ni fonction sociale.</p>"
             "<p>Sur un profil enfant, les achats et le partage hors de l'app sont protégés par un contrôle parental. Les achats sont effectués par l'adulte "
             "titulaire du compte Apple ; les données d'achat décrites à la section 4 concernent ce compte, et non l'enfant. "
