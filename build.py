@@ -502,6 +502,7 @@ APPS = {
             ("shot-6.webp", "Ježko Pairs game: match each Serbian word with its meaning"),
             ("shot-7.webp", "Ježko Behind the scenes card explaining masculine, feminine and neuter nouns"),
             ("shot-8.webp", "Ježko profiles screen: Who's learning today? with four family profiles"),
+            ("shot-9.webp", "Ježko flashcards: see the meaning, then say the word in Serbian out loud"),
         ],
     },
     "crescendo": {

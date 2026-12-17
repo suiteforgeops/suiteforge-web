@@ -472,6 +472,7 @@ FR_APPS = {
             "Jeu des paires de Ježko : associer chaque mot serbe à son sens",
             "Fiche Coulisses de Ježko sur le masculin, le féminin et le neutre",
             "Profils de Ježko : « Qui apprend aujourd'hui ? » avec quatre profils de la famille",
+            "Cartes de Ježko : voir le sens, puis dire le mot en serbe à voix haute",
         ],
         "compare": {
             "rows": [
