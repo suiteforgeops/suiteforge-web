@@ -435,7 +435,7 @@ APPS = {
                     ("bad", "No, Serbian only"), ("good", "Yes, 40+"), ("good", "Yes"), ("good", "Yes")]),
             ],
             "summary": "Duolingo does not offer a Serbian course. Drops and Ling do, as part of many languages, but according to their App Store privacy labels both use data to track you across other companies' apps and websites and link data to your identity, as does Duolingo. Ježko teaches only Serbian, through one story told over 300 lessons for children and adults, with no ads, no account and no data collected.",
-            "source": "Ježko is not on the App Store yet: its column reflects how the app is built and its privacy policy. Duolingo's courses: Duolingo's public course catalog.",
+            "source": "Duolingo's courses: Duolingo's public course catalog.",
             "note": "The big apps teach dozens of languages to everyone. Ježko teaches one, Serbian, to children and adults, through a story.",
         },
         "home_blurb": "Serbian for children and adults, 10 minutes a day. Follow Milena's story over 300 lessons, from A1 to B2, speak from day one, and learn to read both alphabets.",

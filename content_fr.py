@@ -481,7 +481,7 @@ FR_APPS = {
                 ("Autres langues à apprendre", ["Non, serbe uniquement", "Oui, plus de 40", "Oui", "Oui"]),
             ],
             "summary": "Duolingo ne propose pas de cours de serbe. Drops et Ling en proposent un, parmi de nombreuses langues, mais d'après leurs étiquettes de confidentialité sur l'App Store, toutes deux utilisent des données pour vous suivre sur les apps et sites d'autres entreprises et lient des données à votre identité, tout comme Duolingo. Ježko enseigne uniquement le serbe, à travers une histoire en 300 leçons pour les enfants et les adultes, sans publicité, sans compte et sans collecte de données.",
-            "source": "Ježko n'est pas encore sur l'App Store : sa colonne reflète la conception de l'app et sa politique de confidentialité. Cours de Duolingo : catalogue public de Duolingo.",
+            "source": "Cours de Duolingo : catalogue public de Duolingo.",
             "note": "Les grandes apps enseignent des dizaines de langues à tout le monde. Ježko en enseigne une, le serbe, aux enfants et aux adultes, à travers une histoire.",
         },
     },
