@@ -681,7 +681,7 @@ GUIDES = [
                  "<li><strong>A recording is not a diagnosis.</strong> Only a sleep test, prescribed by your doctor, tells whether the device treats sleep apnea.</li>"
                  "</ul>"),
                 ("A recorder made for this comparison",
-                 "<p><a href=\"/noctis/\">Noctis</a> is the iPhone app I made for exactly this: it keeps noisy breathing apart from snoring, and its Trends compare your nights with and without the device you tag. Snoring is measured while the app stays open with the phone face down; with the phone locked, iOS doesn't allow that analysis, so Noctis shows “not measured” rather than a reassuring zero. Noctis is coming soon to the App Store.</p>"
+                 "<p><a href=\"/noctis/\">Noctis</a> is the iPhone app I made for exactly this: it keeps noisy breathing apart from snoring, and its Trends compare your nights with and without the device you tag. Snoring is measured while the app stays open with the phone face down; with the phone locked, iOS doesn't allow that analysis, so Noctis shows “not measured” rather than a reassuring zero. Noctis is <a href=\"https://apps.apple.com/app/id6773698061\">on the App Store</a>.</p>"
                  "<p>The free version keeps your last 7 nights, with both measures; the comparison with or without is part of Premium. No account, recordings stay on your iPhone, and Noctis is not a medical device: it doesn't replace a sleep test or your dentist's follow-up.</p>"),
             ],
             "faq": [
@@ -725,7 +725,7 @@ GUIDES = [
                  "<li><strong>Un enregistrement n'est pas un diagnostic.</strong> Seul un examen du sommeil, prescrit par votre médecin, dit si l'orthèse traite une apnée du sommeil.</li>"
                  "</ul>"),
                 ("Un enregistreur fait pour cette comparaison",
-                 "<p><a href=\"/fr/noctis/\">Noctis</a> est l'app iPhone que j'ai faite exactement pour ça : elle sépare la respiration bruyante du ronflement, et ses Tendances comparent vos nuits avec et sans l'orthèse que vous notez. Le ronflement est mesuré quand l'app reste ouverte, téléphone face contre la table ; téléphone verrouillé, iOS ne permet pas cette analyse, et Noctis affiche « non mesuré » plutôt qu'un zéro rassurant. Noctis arrive bientôt sur l'App Store.</p>"
+                 "<p><a href=\"/fr/noctis/\">Noctis</a> est l'app iPhone que j'ai faite exactement pour ça : elle sépare la respiration bruyante du ronflement, et ses Tendances comparent vos nuits avec et sans l'orthèse que vous notez. Le ronflement est mesuré quand l'app reste ouverte, téléphone face contre la table ; téléphone verrouillé, iOS ne permet pas cette analyse, et Noctis affiche « non mesuré » plutôt qu'un zéro rassurant. Noctis est <a href=\"https://apps.apple.com/fr/app/id6773698061\">disponible sur l'App Store</a>.</p>"
                  "<p>La version gratuite garde vos 7 dernières nuits, avec les deux mesures ; la comparaison avec ou sans fait partie de Premium. Sans compte, les enregistrements restent sur votre iPhone, et Noctis n'est pas un dispositif médical : il ne remplace ni un examen du sommeil ni le suivi de votre dentiste.</p>"),
             ],
             "faq": [

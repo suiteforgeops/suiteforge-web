@@ -612,8 +612,7 @@ APPS = {
         "full_name": "Snoring & Breathing: Noctis",
         "category_label": "Health & Fitness",
         "schema_category": "HealthApplication",
-        "appstore_id": "6773698061",
-        "status": "soon",
+        "appstore_id": "6773698061",   # live since 17/12/2026
         # The app's lavender is for a dark night palette; links and text use its deep variant.
         "accent": "#624de3", "accent_deep": "#4a37b8", "accent_tint": "#efecff",
         "icon_svg": '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
@@ -642,7 +641,7 @@ APPS = {
                 ("Advertising, in the App Store age rating", [
                     ("good", "No"), ("bad", "Contains advertising"), ("good", "Not declared"), ("good", "Not declared")]),
                 ("In-app purchases listed", [
-                    ("info", "Monthly, yearly with free trial, or lifetime"), ("info", "$5.99 to $59.99"), ("info", "$3.99 to $23.99"), ("good", "None")]),
+                    ("good", "$3.99 to $44.99, lifetime option"), ("info", "$5.99 to $59.99"), ("info", "$3.99 to $23.99"), ("good", "None")]),
                 ("Apple Watch app", [
                     ("bad", "No"), ("bad", "No"), ("good", "Yes"), ("bad", "No")]),
                 ("iPad app", [
@@ -650,8 +649,7 @@ APPS = {
                 ("App languages", [
                     ("info", "English, French"), ("good", "17 languages"), ("good", "10 languages"), ("good", "8 languages")]),
             ],
-            "summary": "According to their App Store privacy labels, SnoreLab (called iRonfle in France) uses identifiers and usage data to track you across other companies' apps and websites, links health and fitness data, contact info, identifiers and user content to your identity, and declares advertising in its age rating. Noxogy links user content to your identity and Do I Snore or Grind links contact info; all three collect diagnostics and usage data. Noctis collects no data. In exchange, the three others also run on iPad and come in many more languages, Noxogy has an Apple Watch app, and Do I Snore or Grind lists no in-app purchase.",
-            "source": "Noctis is not on the App Store yet: its column reflects how the app is built and its privacy policy.",
+            "summary": "According to their App Store privacy labels, SnoreLab (called iRonfle in France) uses identifiers and usage data to track you across other companies' apps and websites, links health and fitness data, contact info, identifiers and user content to your identity, and declares advertising in its age rating. Noxogy links user content to your identity and Do I Snore or Grind links contact info; all three collect diagnostics and usage data. Noctis collects no data. Noctis's in-app purchases are listed from $3.99 to $44.99, including a lifetime option. In exchange, the three others also run on iPad and come in many more languages, Noxogy has an Apple Watch app, and Do I Snore or Grind lists no in-app purchase.",
             "note": "SnoreLab is the best-known snoring app, with years of nights behind it. Noctis does one thing differently: it keeps noisy breathing apart from snoring, and keeps your nights on your iPhone.",
         },
         "home_blurb": "A night recorder that tells noisy breathing apart from snoring, and shows “not measured” rather than a false zero. Compare your nights with or without a mouthguard.",
@@ -717,7 +715,7 @@ LEGAL_ONLY = []
 HOME_LAYOUT = [("jezko", "feature"), ("keepcontact", "half"), ("fastclear", "half"), ("crescendo", "feature"), ("routineflow", "half"), ("walkquest", "half"), ("noctis", "feature")]
 HOME_FAN = ["keepcontact", "jezko", "fastclear"]
 # Home banner: the app just released (empty: the next "coming soon" app). Change it at each launch.
-ANNOUNCE = "jezko"   # released 23/11/2026
+ANNOUNCE = "noctis"   # released 17/12/2026
 
 TODAY = datetime.date.today().isoformat()
 # Replaced in write() by the date the page content last changed (see DATES_FILE).
