@@ -475,7 +475,7 @@ GUIDES = [
                  "<p>You'll miss mornings: illness, travel, a sleepless night. According to Lally's study, a single missed day doesn't undo the habit; what breaks it is giving up after the miss. Have a minimal version for bad days (just the glass of water and one stretch) and pick up the full routine the next day.</p>"),
                 ("With RoutineFlow",
                  "<p>I use <a href=\"/routineflow/\">RoutineFlow</a> every morning. It guides your routine step by step, out loud, with a timer for each step, and keeps the apps you choose (Instagram, TikTok, news) locked until the routine is done. The block always ends, when you finish or after a safety limit you set.</p>"
-                 "<p>The free version includes 2 routines of up to 8 steps, voice guidance, the Live Activity, reminders, 3 templates and one free “Earn your phone” morning; Premium unlocks app blocking every day, all templates and the Apple Watch app. No account and no ads.</p>"),
+                 "<p>The free version includes 1 routine of up to 8 steps, voice guidance, the Live Activity, reminders, 3 templates and one free “Earn your phone” morning; Premium unlocks app blocking every day, all templates and the Apple Watch app. No account and no ads.</p>"),
             ],
             "faq": [
                 ("How long does it take for a morning routine to become a habit?",
@@ -518,7 +518,7 @@ GUIDES = [
                  "<p>Vous raterez des matins : maladie, voyage, nuit blanche. D'après l'étude de Lally, un jour manqué ne défait pas l'habitude ; ce qui la casse, c'est d'abandonner après. Prévoyez une version minimale pour les mauvais jours (juste le verre d'eau et un étirement), et reprenez la routine complète le lendemain.</p>"),
                 ("Avec RoutineFlow",
                  "<p>J'utilise <a href=\"/fr/routineflow/\">RoutineFlow</a> tous les matins. Elle vous guide pas à pas, à voix haute, avec un minuteur pour chaque étape, et garde bloquées les apps que vous choisissez (Instagram, TikTok, les infos) jusqu'à la fin de la routine. Le blocage se termine toujours, quand vous finissez ou après une limite de sécurité que vous fixez.</p>"
-                 "<p>La version gratuite comprend 2 routines de 8 étapes au plus, le guidage vocal, la Live Activity, les rappels, 3 modèles et une matinée « Gagnez votre téléphone » offerte ; Premium débloque le blocage des apps tous les jours, tous les modèles et l'app Apple Watch. Sans compte et sans publicité.</p>"),
+                 "<p>La version gratuite comprend 1 routine de 8 étapes au plus, le guidage vocal, la Live Activity, les rappels, 3 modèles et une matinée « Gagnez votre téléphone » offerte ; Premium débloque le blocage des apps tous les jours, tous les modèles et l'app Apple Watch. Sans compte et sans publicité.</p>"),
             ],
             "faq": [
                 ("Combien de temps faut-il pour qu'une routine du matin devienne une habitude ?",

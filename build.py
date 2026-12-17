@@ -128,10 +128,7 @@ APPS = {
         "lifetime": True,
         "updated": "12 November 2026",
         # 2.2: purchases checked on the device with StoreKit 2 (SuiteForgeKit), RevenueCat removed (TD-025).
-        # 2.1, live until 2.2 ships, still embeds RevenueCat: the policy says so (revenuecat_until).
         "storekit_native": True,
-        "revenuecat_until": "2.1",
-        "storekit_since": "2.2",
         "accent": "#e8821e", "accent_deep": "#9e540e", "accent_tint": "#fbedd9",
         "icon_svg": '<path d="M12 4a8 8 0 1 1-7.5 5.2"/><path d="M4 4v4h4"/><path d="M12 8v4l2.6 1.6"/>',
         "tagline": "Win your mornings before your phone does.",
@@ -145,7 +142,7 @@ APPS = {
                 ("Data used to track you across other companies' apps and websites", [
                     ("good", "None"), ("bad", "Other data"), ("bad", "Contact info"), ("bad", "Identifiers")]),
                 ("Data collected by the developer (linked to you or not)", [
-                    ("good", "Purchases only, not linked to you"), ("bad", "Other data, contact info, identifiers, usage, diagnostics"), ("bad", "Location, contact info, usage"), ("bad", "Identifiers, health & fitness, user content, usage, diagnostics")]),
+                    ("good", "None: Data Not Collected"), ("bad", "Other data, contact info, identifiers, usage, diagnostics"), ("bad", "Location, contact info, usage"), ("bad", "Identifiers, health & fitness, user content, usage, diagnostics")]),
                 ("In-app purchases listed", [
                     ("good", "$4.99 to $59.99, lifetime option"), ("info", "$0.99 to $49.99"), ("info", "$16.99 to $59.99"), ("info", "$7.99 to $69.99")]),
                 ("Apple Watch app", [
@@ -155,7 +152,7 @@ APPS = {
                 ("App languages", [
                     ("info", "English, French"), ("good", "13 languages"), ("good", "7 languages"), ("good", "5 languages")]),
             ],
-            "summary": "RoutineFlow only collects anonymous purchase data, not linked to you, to handle its subscriptions. According to their App Store privacy labels, Routinery, Fabulous and Me+ all collect data and use some of it to track you across other companies' apps and websites. RoutineFlow's in-app purchases are listed from $4.99 to $59.99, including a lifetime option, against up to $49.99 to $69.99 for the others. RoutineFlow, Routinery and Fabulous have an Apple Watch app; Routinery also runs on iPad, and Routinery, Fabulous and Me+ are available in more languages.",
+            "summary": "According to its App Store privacy label, RoutineFlow collects no data: purchases are checked on the iPhone with Apple only. According to their App Store privacy labels, Routinery, Fabulous and Me+ all collect data and use some of it to track you across other companies' apps and websites. RoutineFlow's in-app purchases are listed from $4.99 to $59.99, including a lifetime option, against up to $49.99 to $69.99 for the others. RoutineFlow, Routinery and Fabulous have an Apple Watch app; Routinery also runs on iPad, and Routinery, Fabulous and Me+ are available in more languages.",
             "note": "RoutineFlow guides your routine and keeps distracting apps locked until it's done, on your iPhone and Apple Watch. The others add coaching and more languages; RoutineFlow adds nothing that watches you.",
         },
         "home_blurb": "Your routine, step by step and out loud — with distracting apps locked until you're done.",
@@ -180,12 +177,12 @@ APPS = {
             ("Follow the voice", "RoutineFlow announces each step and moves you along, on your iPhone or your wrist."),
         ],
         "faq": [
-            ("Is RoutineFlow free?", "Yes. RoutineFlow is free to download, with 2 routines of up to 8 steps, voice guidance, the Live Activity, reminders, 3 templates and one free \"Earn your phone\" morning. Premium unlocks everything — unlimited routines, all templates, app blocking every day, statistics, ambient sounds, widgets and the Apple Watch app. Subscriptions come with a 7-day free trial, or you can get Premium for life with a single payment."),
+            ("Is RoutineFlow free?", "Yes. RoutineFlow is free to download, with 1 routine of up to 8 steps, voice guidance, the Live Activity, reminders, 3 templates and one free \"Earn your phone\" morning. Premium unlocks everything — unlimited routines, all templates, app blocking every day, statistics, ambient sounds, widgets and the Apple Watch app. Subscriptions come with a 7-day free trial, or you can get Premium for life with a single payment."),
             ("How does RoutineFlow block apps?", "It uses Apple's Screen Time framework. You choose the apps to block for a routine; they are locked from the routine's time until you finish it. The block always ends — when the routine is done, after a safety limit you set (1 to 4 hours), or with an emergency unlock — and phone calls are never blocked. RoutineFlow never sees which apps you chose."),
             ("Does RoutineFlow work on Apple Watch?", "Yes. With Premium, the Apple Watch app shows your current step, taps your wrist at each new one, and lets you mark a step done or pause."),
             ("What's a good private morning routine app?", "RoutineFlow is built for a private start to the day: no account, no analytics, no ads and no trackers. Your routines stay on your devices and in your own private iCloud, which SuiteForge cannot read."),
-            ("How is RoutineFlow different from Routinery, Fabulous or Me+?", "RoutineFlow also blocks distracting apps until your routine is done. On privacy, it only collects anonymous purchase data, not linked to you, and it has no ads; its in-app purchases are listed from $4.99 to $59.99, including a lifetime option. According to their App Store listings, Routinery, Fabulous and Me+ collect data and use some of it to track you. RoutineFlow, Routinery and Fabulous all have an Apple Watch app."),
-            ("Does RoutineFlow track me?", "No. There are no analytics or advertising trackers. Your routine data stays on your devices and in your private iCloud; the only information that leaves them is the anonymous purchase data needed to manage Premium."),
+            ("How is RoutineFlow different from Routinery, Fabulous or Me+?", "RoutineFlow also blocks distracting apps until your routine is done. On privacy, its App Store label is Data Not Collected and it has no ads; its in-app purchases are listed from $4.99 to $59.99, including a lifetime option. According to their App Store listings, Routinery, Fabulous and Me+ collect data and use some of it to track you. RoutineFlow, Routinery and Fabulous all have an Apple Watch app."),
+            ("Does RoutineFlow track me?", "No. There are no analytics or advertising trackers. Your routine data stays on your devices and in your private iCloud, and purchases are checked with Apple only: its App Store privacy label is Data Not Collected."),
         ],
         "mock": """
           <div style="flex:1;display:flex;flex-direction:column;gap:12px;padding:26px 20px;">
@@ -205,13 +202,13 @@ APPS = {
             ("Screen Time (optional)", "Requested only if you turn on \"Earn your phone\", to lock the apps you choose until your routine is done. RoutineFlow never sees which apps you picked. You can turn it off for each routine, or revoke it in iOS Settings."),
             ("Apple Health (optional, write only)", "If you turn on mindful minutes in Settings, RoutineFlow saves the time spent on meditation and breathing steps to Apple Health. It never reads your Health data. Off by default."),
         ],
-        "hero_shot_alt": "RoutineFlow Routines screen: Your day card with the next routine, a 12-day streak and a Start button, then Morning Energizer, Evening Wind Down and Workday Reset",
+        "hero_shot_alt": "RoutineFlow My routines screen: Your day card with the next routine, a 13-day streak and a Start button, the Earn your phone card, then Morning Energizer and Evening Wind Down",
         "shots_type": "brut",
         "shots_w": 620, "shots_h": 1348,
         "shots": [
             ("shot-1.webp", "iPhone Home Screen with Instagram, X, Discord and other social apps locked by RoutineFlow until the routine is done"),
             ("shot-2.webp", "RoutineFlow running a routine: step 1 of 4, a 02:41 countdown ring, the next step and 26 minutes left"),
-            ("shot-3.webp", "RoutineFlow Progress statistics: 100 routines done, 1,970 minutes, a best streak of 12 and the last 12 weeks"),
+            ("shot-3.webp", "RoutineFlow Progress statistics: 100 routines done, 1,970 minutes, a best streak of 12 and the month calendar"),
             ("shot-4.webp", "RoutineFlow templates: Energizing morning, Calm morning, 5-minute morning, Calm evening, Screen-free evening"),
         ],
     },
