@@ -3,11 +3,12 @@
 """
 SuiteForge static site generator.
 Generates, in English (root) and French (/fr/): the home page, one landing + privacy + terms
-per app; plus 404.html, sitemap.xml, robots.txt, llms.txt, CNAME. French texts: content_fr.py.
+per app; plus 404.html, sitemap.xml, robots.txt, llms.txt, CNAME. French texts: content_fr.py. German (Ježko page only): content_de.py.
 Single source of truth = APPS config below. No external deps.
 """
 import os, html, json, hashlib, datetime, math, base64
 from content_fr import FR_APPS, FR_HOME_FAQ
+from content_de import DE_APPS, DE_CATEGORIES, DE_STRINGS
 from guides import GUIDES
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -735,22 +736,37 @@ ORG_ID = f"{DOMAIN}/#organization"
 # LANG says which one is being built, and every visible string goes through T().
 # ---------------------------------------------------------------------------
 LANGS = ["en", "fr"]
+# German exists for the Ježko page only. Turn it on the day the German version of Ježko is on the App Store
+# (texts in content_de.py), then build, push, and point Ježko's German share link to /de/jezko/.
+GERMAN_LIVE = False
+GERMAN_PAGES = [("app", "jezko")]
 LANG = "en"
-LOCALE = {"en": "en_US", "fr": "fr_FR"}
+LOCALE = {"en": "en_US", "fr": "fr_FR", "de": "de_DE"}
+LANG_LABEL = {"en": ("EN", "English"), "fr": ("FR", "Français"), "de": ("DE", "Deutsch")}
 LEGAL_SLUG = {"privacy": {"en": "privacy", "fr": "confidentialite"},
               "terms": {"en": "terms", "fr": "conditions"}}
 MONTHS_FR = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
              "septembre", "octobre", "novembre", "décembre"]
+MONTHS_DE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August",
+             "September", "Oktober", "November", "Dezember"]
+
+def langs_of(key):
+    """The languages a page exists in."""
+    return LANGS + (["de"] if GERMAN_LIVE and key in GERMAN_PAGES else [])
 
 def T(en, fr):
     """The string for the language being built."""
+    if LANG == "de":
+        return DE_STRINGS[en]
     return fr if LANG == "fr" else en
 
 def page_path(key, lang=None):
     """Site path of a page. key: "home", ("notice",), ("app", slug), ("legal", slug, "privacy"|"terms")
     or ("journey", id) for a WalkQuest journey."""
     lang = lang or LANG
-    base = "/fr" if lang == "fr" else ""
+    if lang == "de" and key not in GERMAN_PAGES:
+        lang = "en"   # no German version: the English page
+    base = {"fr": "/fr", "de": "/de"}.get(lang, "")
     if key == "home":
         return f"{base}/"
     if key[0] == "app":
@@ -781,19 +797,23 @@ def file_of(key, lang):
 
 def human_date(day):
     """'14 October 2026' -> as written in the language being built."""
-    if LANG != "fr":
+    if LANG == "en":
         return day
     d = datetime.datetime.strptime(day, "%d %B %Y").date()
+    if LANG == "de":
+        return f"{d.day}. {MONTHS_DE[d.month - 1]} {d.year}"
     return f"{'1er' if d.day == 1 else d.day} {MONTHS_FR[d.month - 1]} {d.year}"
 
 def A(slug):
-    """The app's content in the language being built: French texts over the English entry."""
+    """The app's content in the language being built: its texts over the English entry."""
     a = APPS[slug]
-    fr = FR_APPS.get(slug) if LANG == "fr" else None
-    if not fr:
+    texts = {"fr": FR_APPS, "de": DE_APPS}.get(LANG, {}).get(slug)
+    if LANG == "de" and not texts:
+        texts = {"category_label": DE_CATEGORIES[slug]}   # shown in "more apps"
+    if not texts:
         return a
     m = dict(a)
-    for k, v in fr.items():
+    for k, v in texts.items():
         if k == "features":
             assert len(v) == len(a["features"]), slug
             m[k] = [(t, d, ico) for (t, d), (_, _, ico) in zip(v, a["features"])]
@@ -824,7 +844,7 @@ def released(slug):
     return bool(APPS[slug].get("appstore_id")) and APPS[slug].get("status") != "soon"
 
 def appstore_url(slug):
-    country = "fr/" if LANG == "fr" else ""
+    country = {"fr": "fr/", "de": "de/"}.get(LANG, "")
     return f"https://apps.apple.com/{country}app/id{APPS[slug]['appstore_id']}"
 
 def theme(a):
@@ -840,14 +860,14 @@ def has(path):
     return os.path.isfile(os.path.join(ROOT, path.lstrip("/")))
 
 def shot(slug, fn):
-    """Screenshot path: the French capture (<slug>/screenshots/fr/) on French pages, when it exists."""
-    if LANG == "fr" and has(f"/{slug}/screenshots/fr/{fn}"):
-        return f"/{slug}/screenshots/fr/{fn}"
+    """Screenshot path: the capture in the page's language (<slug>/screenshots/fr/), when it exists."""
+    if LANG != "en" and has(f"/{slug}/screenshots/{LANG}/{fn}"):
+        return f"/{slug}/screenshots/{LANG}/{fn}"
     return f"/{slug}/screenshots/{fn}"
 
 def og_image(slug=None):
     """Share image made by make_og.py: per app and per language when present."""
-    suffix = "-fr" if LANG == "fr" else ""
+    suffix = "" if LANG == "en" else f"-{LANG}"
     for path in ([f"/{slug}/og{suffix}.png", f"/{slug}/og.png"] if slug else []) + [f"/assets/og-suiteforge{suffix}.png", "/assets/og-suiteforge.png"]:
         if has(path):
             return DOMAIN + ver(path)
@@ -887,7 +907,7 @@ def appstore_badge(slug):
 
 def icon_img(slug, size, cls="", lazy=True):
     a = APPS[slug]
-    return (f'<img class="{cls}" src="{ver(f"/{slug}/icon.webp")}" alt="{T(f"{esc(a["name"])} app icon", f"Icône de l’app {esc(a["name"])}")}" width="{size}" height="{size}"'
+    return (f'<img class="{cls}" src="{ver(f"/{slug}/icon.webp")}" alt="{T("{name} app icon", "Icône de l’app {name}").format(name=esc(a["name"]))}" width="{size}" height="{size}"'
             f'{" loading=\"lazy\"" if lazy else ""} decoding="async">')
 
 def icon_block(slug, size=56, lazy=True):
@@ -915,8 +935,8 @@ def head(title, desc, key, *, body_style="", jsonld=(), extra_head="", og=None, 
     og = og or og_image()
     blocks = "\n".join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False, separators=(",", ":"))}</script>' for j in jsonld)
     fav = favicon or '<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">'
-    alternates = "\n".join(f'<link rel="alternate" hreflang="{l}" href="{page_url(key, l)}">' for l in LANGS)
-    other = [l for l in LANGS if l != LANG][0]
+    alternates = "\n".join(f'<link rel="alternate" hreflang="{l}" href="{page_url(key, l)}">' for l in langs_of(key))
+    other_locales = "\n".join(f'<meta property="og:locale:alternate" content="{LOCALE[l]}">' for l in langs_of(key) if l != LANG)
     return f'''<!DOCTYPE html>
 <html lang="{LANG}">
 <head>
@@ -934,7 +954,7 @@ def head(title, desc, key, *, body_style="", jsonld=(), extra_head="", og=None, 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SuiteForge">
 <meta property="og:locale" content="{LOCALE[LANG]}">
-<meta property="og:locale:alternate" content="{LOCALE[other]}">
+{other_locales}
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{canonical}">
@@ -951,7 +971,7 @@ def head(title, desc, key, *, body_style="", jsonld=(), extra_head="", og=None, 
 <link rel="preload" href="/assets/fonts/fraunces-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/hanken-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{ver('/assets/styles.css')}">
-<script>document.documentElement.classList.add("js")</script>
+{lang_switch_style(key)}<script>document.documentElement.classList.add("js")</script>
 {extra_head}
 {blocks}
 </head>
@@ -959,17 +979,25 @@ def head(title, desc, key, *, body_style="", jsonld=(), extra_head="", og=None, 
 <a class="skip" href="#main">{T("Skip to content", "Aller au contenu")}</a>'''
 
 def lang_switch(key):
-    """Link to the same page in the other language."""
-    other = [l for l in LANGS if l != LANG][0]
-    label, name = {"en": ("EN", "English"), "fr": ("FR", "Français")}[other]
-    return f'<a class="lang" href="{page_path(key, other)}" hreflang="{other}" lang="{other}" aria-label="{name}">{label}</a>'
+    """Links to the same page in its other languages."""
+    return "\n      ".join(
+        f'<a class="lang" href="{page_path(key, l)}" hreflang="{l}" lang="{l}" aria-label="{LANG_LABEL[l][1]}">{LANG_LABEL[l][0]}</a>'
+        for l in langs_of(key) if l != LANG)
+
+def lang_switch_style(key):
+    """Two language links must fit next to the menu on a small phone. Kept out of styles.css: only
+    the pages that exist in three languages need it, and a new styles.css re-dates every page."""
+    if len(langs_of(key)) < 3:
+        return ""
+    return ("<style>.nav .lang + .lang{margin-left:-16px}"
+            "@media (max-width:520px){.nav{gap:11px}.nav .lang + .lang{margin-left:-4px}}</style>\n")
 
 def site_header(key, slug=None):
     cta = ""
     if slug:
         a = A(slug)
         if released(slug):
-            cta = f'<a class="btn btn-primary btn-sm" href="{appstore_url(slug)}">{T("Get", "Obtenir")} {esc(a["name"])}</a>'
+            cta = f'<a class="btn btn-primary btn-sm" href="{appstore_url(slug)}">{T(f"Get {esc(a['name'])}", f"Obtenir {esc(a['name'])}")}</a>'
         else:
             cta = f'<a class="btn btn-ghost btn-sm" href="#get">{T("Coming soon", "Bientôt")}</a>'
     home = page_path("home")
@@ -1165,10 +1193,10 @@ def build_compare(slug):
         f'<tr><th scope="row">{esc(label)}</th>{cell(*cells[0], ours=True)}{"".join(cell(*x) for x in cells[1:])}</tr>'
         for label, cells in c["rows"])
     names = and_list(c["rivals"])
-    source = T(f"Source: each app's page on the US App Store, checked on {esc(human_date(c['checked']))}.",
-               f"Source : la fiche de chaque app sur l'App Store français, consultée le {esc(human_date(c['checked']))}.")
-    caveat = T(f"Privacy details are declared by each developer and are not verified by Apple; prices vary by country and change over time. {esc(names)} are trademarks of their respective owners; SuiteForge is not affiliated with them.",
-               f"Les informations de confidentialité sont déclarées par chaque développeur et ne sont pas vérifiées par Apple ; les prix varient selon le pays et dans le temps. {esc(names)} sont des marques de leurs propriétaires respectifs ; SuiteForge n'y est pas affilié.")
+    source = T("Source: each app's page on the US App Store, checked on {date}.",
+               "Source : la fiche de chaque app sur l'App Store français, consultée le {date}.").format(date=esc(human_date(c["checked"])))
+    caveat = T("Privacy details are declared by each developer and are not verified by Apple; prices vary by country and change over time. {names} are trademarks of their respective owners; SuiteForge is not affiliated with them.",
+               "Les informations de confidentialité sont déclarées par chaque développeur et ne sont pas vérifiées par Apple ; les prix varient selon le pays et dans le temps. {names} sont des marques de leurs propriétaires respectifs ; SuiteForge n'y est pas affilié.").format(names=esc(names))
     return f'''
 <section class="section" id="compare">
   <div class="wrap">
@@ -1239,7 +1267,7 @@ def build_landing(slug):
         f'<div class="perm reveal"><h3>{svg("lock")}{esc(p)}</h3><p>{esc(d)}</p></div>' for p, d in a["permissions"])
 
     if released(slug):
-        getbar = f'''<div class="getbar" role="complementary" aria-label="{T("Get", "Obtenir")} {name}">
+        getbar = f'''<div class="getbar" role="complementary" aria-label="{T(f"Get {name}", f"Obtenir {name}")}">
   {icon_img(slug, 40)}<div><strong>{name}</strong><span>{esc(a["price_note"])}</span></div>
   <a class="btn btn-primary btn-sm" href="{appstore_url(slug)}">{T("Get", "Obtenir")}</a>
 </div>'''
@@ -1822,7 +1850,7 @@ def guides_for(slug):
 def guide_links(slug):
     """Short block on a landing that points to its guides."""
     gs = guides_for(slug)
-    if not gs:
+    if not gs or LANG == "de":   # guides exist in English and French only
         return ""
     items = "".join(f'<li><a href="{page_path(("guide", g["id"]))}">{esc(guide_text(g)["title"])}</a> <span class="faint">· {esc(guide_text(g)["desc"])}</span></li>' for g in gs)
     return (f'<section class="section-sm"><div class="wrap narrow"><div class="guide-links reveal">'
@@ -2343,6 +2371,10 @@ if __name__ == "__main__":
             write(file_of(key, lang), build_page(key))
         # Not in the sitemap: no content without a shared link.
         write(file_of(("shared_routine",), lang), build_shared_routine())
+    if GERMAN_LIVE:
+        LANG = "de"
+        for key in GERMAN_PAGES:
+            write(file_of(key, LANG), build_page(key))
     LANG = "en"
     write("404.html", build_404())
 
@@ -2350,9 +2382,9 @@ if __name__ == "__main__":
     sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
                'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n')
     for key, pr in all_pages():
-        alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{page_url(key, l)}"/>' for l in LANGS)
+        alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{page_url(key, l)}"/>' for l in langs_of(key))
         alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{page_url(key, "en")}"/>'
-        for lang in LANGS:
+        for lang in langs_of(key):
             sitemap += (f"  <url><loc>{page_url(key, lang)}</loc><lastmod>{DATES[file_of(key, lang)]['date']}</lastmod>"
                         f"<changefreq>monthly</changefreq><priority>{pr}</priority>{alts}</url>\n")
     sitemap += "</urlset>\n"
