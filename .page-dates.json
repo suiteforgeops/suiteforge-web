@@ -64,8 +64,8 @@
   "hash": "fce0aed4b432593c9cfa6cc4d7c34fec"
  },
  "fr/guides/index.html": {
-  "date": "2026-12-17",
-  "hash": "1147e4e64bd28a4fe09b64d0dfd3b281"
+  "date": "2026-12-31",
+  "hash": "6b558aa4501a1657902b15fe0ad1e5fb"
  },
  "fr/guides/jeune-intermittent-16-8/index.html": {
   "date": "2026-12-17",
@@ -79,9 +79,13 @@
   "date": "2026-12-17",
   "hash": "ccf81267a1d54f6a256e1e6cd5631c05"
  },
+ "fr/guides/serbe-sur-duolingo/index.html": {
+  "date": "2026-12-31",
+  "hash": "0ed8f7f89e20bf9561e6601250fce63f"
+ },
  "fr/index.html": {
-  "date": "2026-12-17",
-  "hash": "55c567c091209a4ccfa79e60fc1b3c4e"
+  "date": "2026-12-31",
+  "hash": "20315b969a7381449d2ecf26db3c87f8"
  },
  "fr/jezko/conditions/index.html": {
   "date": "2026-12-17",
@@ -92,8 +96,8 @@
   "hash": "3307971f7ff1637c272ba2a9fb442420"
  },
  "fr/jezko/index.html": {
-  "date": "2026-12-17",
-  "hash": "667c0178f0899c1c514f09367303e179"
+  "date": "2026-12-31",
+  "hash": "e7136e2d9de31a9f78941faa7bfe9af3"
  },
  "fr/keepcontact/conditions/index.html": {
   "date": "2026-12-17",
@@ -247,13 +251,17 @@
   "date": "2026-12-17",
   "hash": "81d811ff7e8208eb3fdff7ea3303c771"
  },
+ "guides/does-duolingo-have-serbian/index.html": {
+  "date": "2026-12-31",
+  "hash": "02c48088fdbeec011be65a3df43ecfad"
+ },
  "guides/double-progression/index.html": {
   "date": "2026-12-17",
   "hash": "246bab113c15181cf80698bd304a8e71"
  },
  "guides/index.html": {
-  "date": "2026-12-17",
-  "hash": "40b1256da905958ab1d59504209bb1d5"
+  "date": "2026-12-31",
+  "hash": "6ac0f5dbbc30cafb8780eb85e62815af"
  },
  "guides/keep-in-touch-with-friends/index.html": {
   "date": "2026-12-17",
@@ -268,12 +276,12 @@
   "hash": "b251ab576f8cadf37b6c9bf9195afe8d"
  },
  "index.html": {
-  "date": "2026-12-17",
-  "hash": "b9c40c64f2e2ffd5fadd9f817e4be313"
+  "date": "2026-12-31",
+  "hash": "7ae99e32e35d38ddfb69b1683a42f943"
  },
  "jezko/index.html": {
-  "date": "2026-12-17",
-  "hash": "bf450bb7f04ec4ecccfdfb21b402bb36"
+  "date": "2026-12-31",
+  "hash": "726f2e5f99d4ec3f1c7304d1e807a97c"
  },
  "jezko/privacy/index.html": {
   "date": "2026-12-17",

@@ -475,7 +475,7 @@ APPS = {
             ("Can adults learn Serbian with Ježko too?", "Yes. Ježko is made for adults as much as for children: partners of Serbians, adults of the diaspora who never really learned the language, complete beginners. Each family member has their own profile and progresses at their own pace, and the 300 lessons go from A1 to B2."),
             ("Is Ježko safe for children?", "Ježko has no ads, no account, no chat and no tracking. Profile names, recordings and progress stay on your devices and in your private iCloud, never with SuiteForge. On a child profile, purchases and sharing outside the app are behind a parental gate."),
             ("Does Ježko work offline?", "Yes. The lessons and their audio are built into the app, so Ježko works without a connection. A connection is only used to buy or restore Ježko Family."),
-            ("Can I learn Serbian on Duolingo?", "No. As of November 2026, Duolingo's course catalog has no Serbian course. Apps that teach Serbian include Drops and Ling, which cover many languages and, according to their App Store listings, use data to track you, and Ježko, which teaches only Serbian, to children and adults, through one story over 300 lessons, with no ads and no data collected."),
+            ("Can I learn Serbian on Duolingo?", "No. As of December 2026, Duolingo's course catalog has no Serbian course. Apps that teach Serbian include Drops and Ling, which cover many languages and, according to their App Store listings, use data to track you, and Ježko, which teaches only Serbian, to children and adults, through one story over 300 lessons, with no ads and no data collected."),
             ("Which languages does Ježko support?", "Ježko teaches Serbian, with the app and every translation available in English and in French."),
         ],
         "permissions": [
@@ -1854,7 +1854,7 @@ def guide_links(slug):
         return ""
     items = "".join(f'<li><a href="{page_path(("guide", g["id"]))}">{esc(guide_text(g)["title"])}</a> <span class="faint">· {esc(guide_text(g)["desc"])}</span></li>' for g in gs)
     return (f'<section class="section-sm"><div class="wrap narrow"><div class="guide-links reveal">'
-            f'<p class="eyebrow">{T("Guide", "Guide")}</p><ul>{items}</ul></div></div></section>')
+            f'<p class="eyebrow">{"Guides" if len(gs) > 1 else "Guide"}</p><ul>{items}</ul></div></div></section>')
 
 def build_guide(gid):
     g = GUIDE_BY_ID[gid]

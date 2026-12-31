@@ -7,6 +7,16 @@ only answer. One guide = one entry; `en` and `fr` hold the same sections in the 
 Section bodies are HTML (paragraphs, lists, links); FAQ answers are plain text.
 """
 
+def _table(label, head, rows, note, widths=(16, 27, 20, 18, 19)):
+    """Comparison table inside a section: first column = row header, `note` = date, source and limits,
+    `widths` = columns in %. Styles come from the landing tables (.cmp); the inline ones stay here because any edit of
+    styles.css changes its ?v= hash, and with it the "last modified" date of every page of the site."""
+    th = "".join("<td></td>" if not h else f'<th scope="col">{h}</th>' for h in head)
+    body = "".join(f'<tr><th scope="row">{r[0]}</th>' + "".join(f"<td>{c}</td>" for c in r[1:]) + "</tr>" for r in rows)
+    cols = "".join(f'<col style="width:{w}%">' for w in widths)
+    return (f'<div class="cmp-wrap" style="margin:18px 0 12px;" tabindex="0" role="region" aria-label="{label}"><table class="cmp" style="min-width:710px;table-layout:fixed;font-size:.92rem;">'
+            f"<colgroup>{cols}</colgroup><thead><tr>{th}</tr></thead><tbody>{body}</tbody></table></div><p class=\"faint\" style=\"font-size:.92rem;\">{note}</p>")
+
 GUIDES = [
     {
         "id": "serbian-for-kids",
@@ -737,6 +747,174 @@ GUIDES = [
                  "Oui, surtout si vous avez sommeil dans la journée, si quelqu'un a remarqué des pauses dans votre respiration, ou si vous haletez ou vous étouffez la nuit : ce peuvent être des signes d'apnée du sommeil, que seul un examen du sommeil peut diagnostiquer. En France, l'orthèse est remboursée dans le traitement de l'apnée du sommeil, sur entente préalable du médecin. Un dentiste doit aussi vérifier vos dents et suivre l'orthèse dans le temps."),
                 ("Une app peut-elle dire si j'ai une apnée du sommeil ?",
                  "Non. Une app d'enregistrement peut montrer combien vous ronflez et si cela change avec une orthèse ou une habitude, mais ce n'est pas un examen médical. Seul un examen du sommeil prescrit par un médecin peut diagnostiquer une apnée du sommeil."),
+            ],
+        },
+    },
+
+    # Facts read on 31/12/2026: re-check each quarter with the comparison tables (README), and at every
+    # Ježko release (languages taught, free lessons, iPhone only). The Duolingo list is public:
+    # https://www.duolingo.com/courses/en, or https://www.duolingo.com/api/1/courses/list for every language.
+    {
+        "id": "duolingo-serbian",
+        "app": "jezko",
+        "published": "31 December 2026",
+        "slug": {"en": "does-duolingo-have-serbian", "fr": "serbe-sur-duolingo"},
+        "sources": [
+            ("Duolingo, courses for English speakers",
+             "https://www.duolingo.com/courses/en"),
+            ("Duolingo, courses for French speakers",
+             "https://www.duolingo.com/courses/fr"),
+            ("Duolingo, full course catalog (public data, every language)",
+             "https://www.duolingo.com/api/1/courses/list"),
+            ("Duolingo, « Ending & honoring our volunteer Contributor program », 10 March 2021",
+             "https://blog.duolingo.com/ending-honoring-our-volunteer-contributor-program-2/"),
+            ("Duolingo, « Duolingo Launches 148 New Language Courses », 30 April 2025",
+             "https://investors.duolingo.com/news-releases/news-release-details/duolingo-launches-148-new-language-courses"),
+            ("Ronelle Alexander and Ellen Elias-Bursać, « Bosnian, Croatian, Serbian, a Textbook », University of Wisconsin Press, 2010",
+             "https://uwpress.wisc.edu/Books/B/Bosnian-Croatian-Serbian-a-Textbook2"),
+            ("AJDE: App Store page",
+             "https://apps.apple.com/us/app/id6778748659"),
+            ("Drops: list of languages",
+             "https://languagedrops.com/languages"),
+            ("LENGO Serbian: App Store page",
+             "https://apps.apple.com/us/app/id1641602048"),
+            ("Ling: App Store page",
+             "https://apps.apple.com/us/app/id1403783779"),
+            ("Mango Languages: list of languages",
+             "https://www.mangolanguages.com/available-languages"),
+            ("Mango Languages: access through public libraries",
+             "https://www.mangolanguages.com/libraries"),
+            ("Qlango: free and paid versions",
+             "https://qlango.com/pricing/"),
+            ("Qlango: levels in Serbian, Croatian and Bosnian",
+             "https://qlango.com/does-duolingo-have-croatian/"),
+            ("Bosanski: App Store page",
+             "https://apps.apple.com/us/app/id6791662939"),
+            ("Babbel: languages taught",
+             "https://www.babbel.com/"),
+            ("Busuu: languages taught",
+             "https://www.busuu.com/en"),
+        ],
+        "en": {
+            "title": "Does Duolingo have Serbian?",
+            "seo_title": "Does Duolingo have Serbian? No, but these 7 apps do",
+            "desc": "No. Duolingo has no Serbian, Croatian or Bosnian course (checked 31 December 2026). What comes closest, and 7 apps that teach Serbian, compared.",
+            "faq_title": "Questions people ask",
+            "lede": "No. As of 31 December 2026, Duolingo has no course in Serbian, Croatian or Bosnian, from English or from any other language. Here is how to check it yourself, what the closest courses are worth, and seven apps that do teach Serbian. One of the seven is mine, and it isn't the right one for everybody.",
+            "sections": [
+                ("What Duolingo's course list says",
+                 "<p>On 31 December 2026, English speakers can choose from about 40 languages on Duolingo, Klingon and High Valyrian included. Four of them are Slavic: Czech, Polish, Russian and Ukrainian. None is South Slavic: no Serbian, Croatian or Bosnian, and no Slovenian, Macedonian or Bulgarian. Starting from another language doesn't change that.</p>"
+                 "<p>The list can change, so check it yourself: <a href=\"https://www.duolingo.com/courses/en\" target=\"_blank\" rel=\"noopener\">Duolingo's course page</a> shows everything open to English speakers. In the public data behind it, Serbian appears only once, and the other way round: an English course for Serbian speakers, with zero learners.</p>"),
+                ("Why there is no Serbian course",
+                 "<p>Duolingo doesn't seem to have explained it publicly. Two facts give some context.</p>"
+                 "<ul>"
+                 "<li><strong>Volunteers can no longer build a course.</strong> Welsh, Irish, Navajo and Hawaiian exist on Duolingo thanks to volunteer teams. Duolingo ended that program in March 2021 and has paid for all course content since.</li>"
+                 "<li><strong>Its largest expansion went to big languages.</strong> The 148 courses launched in April 2025 opened Spanish, French, German, Italian, Japanese, Korean and Mandarin to speakers of more languages.</li>"
+                 "</ul>"
+                 "<p>No Serbian course seems to have been announced either, as of 31 December 2026.</p>"),
+                ("Would Russian or Ukrainian on Duolingo help?",
+                 "<p>For the alphabet, a little. Serbian Cyrillic has 30 letters, and 24 of them exist in Russian. The other six don't: Ђ, Ј, Љ, Њ, Ћ and Џ. But Serbian is also written in the Latin alphabet, so you can start without any Cyrillic at all.</p>"
+                 "<p>For speaking, no. The languages are related, but a Russian course won't get you through a family lunch in Novi Sad. If Serbian is your goal, start with Serbian.</p>"
+                 "<p>Croatian and Bosnian are much closer: their speakers and Serbian speakers understand each other, and some textbooks teach the three side by side. The differences are real all the same. Milk is <em>mleko</em> in Belgrade and <em>mlijeko</em> in Zagreb and Sarajevo; bread is <em>hleb</em> in Belgrade and <em>kruh</em> in Zagreb. Choose the one your family or your friends speak.</p>"),
+                ("Seven apps that teach Serbian",
+                 _table("Seven apps that teach Serbian",
+                        ["", "What you get for Serbian", "Free part", "Croatian, Bosnian", "Runs on"],
+                        [
+                            ["AJDE", "25 units about daily life in Serbia, explained in English or Russian", "First unit and daily games", "No", "iPhone, Android"],
+                            ["Drops", "Vocabulary, through short games", "Free version, Premium is paid", "Both", "iPhone, Android"],
+                            ["Ježko (mine)", "One story in 300 lessons, A1 to B2, for children and adults, spoken out loud from lesson 1", "First 7 lessons", "No", "iPhone, iPad"],
+                            ["LENGO", "Vocabulary and grammar exercises", "Basic features", "No", "iPhone, Android"],
+                            ["Ling", "Short lessons with recordings of native speakers", "2 units", "Both", "iPhone, Android"],
+                            ["Mango Languages", "Lessons built around conversations", "Free with a card from a subscribing library, otherwise a 14-day trial", "Croatian only", "iPhone, Android, web"],
+                            ["Qlango", "Example sentences to translate, write and listen to, A1 to C2", "3 lessons a day, with ads", "Both", "iPhone, Android, web"],
+                        ],
+                        "In alphabetical order. This table is based on what each maker says on its website and on the US App Store, read on 31 December 2026. It compares what they announce, not how well they teach. The names are trademarks of their owners; SuiteForge is not affiliated with them.")),
+                ("Which one to choose",
+                 "<ul>"
+                 "<li><strong>You want something free every day, as on Duolingo:</strong> Qlango, with 3 lessons a day and ads.</li>"
+                 "<li><strong>You live in the United States and have a library card:</strong> ask your library about Mango. If it subscribes, the whole course is free for you.</li>"
+                 "<li><strong>You're moving to Serbia:</strong> AJDE is about the landlord, the doctor and the paperwork.</li>"
+                 "<li><strong>You mostly want words before a trip:</strong> Drops.</li>"
+                 "<li><strong>You're also interested in Croatian or Bosnian:</strong> Ling, Qlango and Drops cover all three.</li>"
+                 "<li><strong>You're learning for your family, or with your child:</strong> that's why I made <a href=\"/jezko/\">Ježko</a>. My daughter is 10. She understands her grandparents when they speak Serbian, but she doesn't dare answer. So the app follows one story, and you speak from the first lesson. It has no ads, no account and collects no data. After the 7 free lessons, it is a subscription or a one-time purchase. It has no Android version and teaches only Serbian.</li>"
+                 "</ul>"
+                 "<p>Most of these apps are free to start. Try two of them for a week, and keep the one you open without having to force yourself.</p>"),
+                ("What an app won't do for you",
+                 "<p>No app replaces someone to talk to. Call an aunt, write to a cousin, order in Serbian when you are there: that is where the lessons start to stick.</p>"
+                 "<p>If you like books, <em>Bosnian, Croatian, Serbian, a Textbook</em>, by Ronelle Alexander and Ellen Elias-Bursać, gives its dialogues in the three languages, with Serbian in both alphabets. And if you're doing this for a child, I wrote a separate guide: <a href=\"/guides/teach-your-child-serbian/\">how to teach your child Serbian when you live abroad</a>.</p>"),
+            ],
+            "faq": [
+                ("Can I learn Croatian on Duolingo?",
+                 "No. Duolingo has no Croatian course as of 31 December 2026, from English or from any other language. Ling, Drops, Qlango and Mango Languages teach Croatian."),
+                ("Can I learn Bosnian on Duolingo?",
+                 "No. Duolingo has no Bosnian course as of 31 December 2026. Ling, Drops and Qlango teach Bosnian among other languages, and the app Bosanski teaches only Bosnian."),
+                ("Will Duolingo add Serbian?",
+                 "Nothing public says so as of 31 December 2026. And volunteers can no longer create a course themselves: Duolingo ended its volunteer program in March 2021."),
+                ("Do Babbel or Busuu teach Serbian?",
+                 "No. Neither lists Serbian, Croatian or Bosnian among the languages it teaches, as of 31 December 2026."),
+                ("Can I learn Serbian for free?",
+                 "Yes, up to a point. Qlango gives 3 lessons a day with ads, LENGO keeps its basic features free, and Mango Languages is free through the libraries that subscribe to it. The others let you start for free: 2 units on Ling, the first unit on AJDE, the first 7 lessons on Ježko."),
+            ],
+        },
+        "fr": {
+            "title": "Peut-on apprendre le serbe sur Duolingo ?",
+            "seo_title": "Le serbe sur Duolingo ? Non, mais 7 apps l'enseignent",
+            "desc": "Non. Duolingo n'a pas de cours de serbe, de croate ni de bosniaque (vérifié le 31 décembre 2026). Ce qui s'en rapproche, et 7 apps de serbe comparées.",
+            "faq_title": "Les questions qu'on se pose",
+            "lede": "Non. Au 31 décembre 2026, Duolingo n'a aucun cours de serbe, de croate ni de bosniaque, ni depuis le français, ni depuis une autre langue. Voici comment le vérifier vous-même, ce que valent les cours les plus proches, et sept apps qui enseignent le serbe. L'une des sept est la mienne, et elle ne convient pas à tout le monde.",
+            "sections": [
+                ("Ce que dit la liste des cours de Duolingo",
+                 "<p>Au 31 décembre 2026, Duolingo propose huit langues depuis le français : l'anglais, l'espagnol, l'italien, l'allemand, le portugais, le japonais, le coréen et le chinois. Aucune langue slave. Depuis l'anglais, il y en a une quarantaine, klingon et haut valyrien compris, dont quatre langues slaves : le tchèque, le polonais, le russe et l'ukrainien. Mais pas de serbe, de croate ni de bosniaque, et pas non plus de slovène, de macédonien ni de bulgare.</p>"
+                 "<p>La liste peut changer, alors vérifiez vous-même : <a href=\"https://www.duolingo.com/courses/fr\" target=\"_blank\" rel=\"noopener\">la page des cours de Duolingo</a> montre tout ce qui est ouvert depuis le français. Dans les données publiques du catalogue, le serbe n'apparaît qu'une fois, et dans l'autre sens : un cours d'anglais pour les Serbes, avec zéro inscrit.</p>"),
+                ("Pourquoi il n'y a pas de cours de serbe",
+                 "<p>Duolingo ne semble pas l'avoir expliqué publiquement. Deux faits donnent un peu de contexte.</p>"
+                 "<ul>"
+                 "<li><strong>Les bénévoles ne peuvent plus créer de cours.</strong> Le gallois, l'irlandais, le navajo et l'hawaïen existent sur Duolingo grâce à des équipes de bénévoles. Duolingo a arrêté ce programme en mars 2021 et paie depuis tout le contenu de ses cours.</li>"
+                 "<li><strong>Sa plus grande extension est allée aux grandes langues.</strong> Les 148 cours lancés en avril 2025 ont ouvert l'espagnol, le français, l'allemand, l'italien, le japonais, le coréen et le mandarin à des personnes qui parlent d'autres langues.</li>"
+                 "</ul>"
+                 "<p>Aucun cours de serbe ne semble annoncé non plus, au 31 décembre 2026.</p>"),
+                ("Le russe ou l'ukrainien sur Duolingo, est-ce que ça aide ?",
+                 "<p>Pour l'alphabet, un peu. Le cyrillique serbe a 30 lettres, et 24 existent en russe. Les six autres, non : Ђ, Ј, Љ, Њ, Ћ et Џ. Mais le serbe s'écrit aussi en alphabet latin : on peut commencer sans connaître une seule lettre cyrillique. Et sur Duolingo, le russe et l'ukrainien s'apprennent depuis l'anglais, pas depuis le français.</p>"
+                 "<p>Pour parler, non. Les langues sont parentes, mais un cours de russe ne vous fera pas suivre un déjeuner de famille à Novi Sad. Si vous visez le serbe, commencez par le serbe.</p>"
+                 "<p>Le croate et le bosniaque sont bien plus proches : ceux qui les parlent et les Serbes se comprennent, et certains manuels enseignent les trois côte à côte. Les différences existent quand même. Le lait se dit <em>mleko</em> à Belgrade et <em>mlijeko</em> à Zagreb et à Sarajevo ; le pain, <em>hleb</em> à Belgrade et <em>kruh</em> à Zagreb. Choisissez la langue que parlent votre famille ou vos amis.</p>"),
+                ("Sept apps qui enseignent le serbe",
+                 _table("Sept apps qui enseignent le serbe",
+                        ["", "Ce qu'elle propose en serbe", "Partie gratuite", "Croate, bosniaque", "Appareils, langue"],
+                        [
+                            ["AJDE", "25 unités sur la vie de tous les jours en Serbie", "Première unité et jeux du jour", "Non", "iPhone, Android ; en anglais ou en russe"],
+                            ["Drops", "Du vocabulaire, avec des jeux courts", "Version gratuite, Premium payant", "Les deux", "iPhone, Android ; en français"],
+                            ["Ježko (la mienne)", "Une histoire en 300 leçons, du A1 au B2, pour enfants et adultes, à voix haute dès la leçon 1", "7 premières leçons", "Non", "iPhone, iPad ; en français"],
+                            ["LENGO", "Des exercices de vocabulaire et de grammaire", "Fonctions de base", "Non", "iPhone, Android ; en français"],
+                            ["Ling", "Des leçons courtes, avec des enregistrements de locuteurs natifs", "2 unités", "Les deux", "iPhone, Android ; en français"],
+                            ["Mango Languages", "Des leçons construites autour de conversations", "Gratuite avec la carte d'une bibliothèque abonnée, sinon essai de 14 jours", "Croate seulement", "iPhone, Android, web ; en anglais"],
+                            ["Qlango", "Des phrases à traduire, à écrire et à écouter, du A1 au C2", "3 leçons par jour, avec publicité", "Les deux", "iPhone, Android, web ; en français"],
+                        ],
+                        "Par ordre alphabétique. Ce tableau s'appuie sur ce que chaque éditeur dit sur son site et sur l'App Store, lu le 31 décembre 2026. Il compare ce qu'elles annoncent, pas la qualité de leur enseignement. Les noms sont des marques de leurs propriétaires ; SuiteForge n'y est pas affilié.")),
+                ("Laquelle choisir",
+                 "<ul>"
+                 "<li><strong>Vous voulez du gratuit tous les jours, comme sur Duolingo :</strong> Qlango, avec 3 leçons par jour et de la publicité.</li>"
+                 "<li><strong>Vous partez vivre en Serbie :</strong> AJDE parle du propriétaire, du médecin et des papiers. Il faut lire l'anglais ou le russe.</li>"
+                 "<li><strong>Vous voulez surtout des mots avant un voyage :</strong> Drops.</li>"
+                 "<li><strong>Le croate ou le bosniaque vous intéressent aussi :</strong> Ling, Qlango et Drops couvrent les trois.</li>"
+                 "<li><strong>Votre bibliothèque est abonnée à Mango</strong> (c'est surtout le cas aux États-Unis) : le cours est gratuit pour vous, depuis l'anglais.</li>"
+                 "<li><strong>Vous apprenez pour votre famille, ou avec votre enfant :</strong> c'est pour ça que j'ai fait <a href=\"/fr/jezko/\">Ježko</a>. Ma fille a 10 ans. Elle comprend ses grands-parents quand ils parlent serbe, mais elle n'ose pas répondre. L'app suit donc une seule histoire, et on parle dès la première leçon. Elle n'a ni publicité ni compte, et ne collecte aucune donnée. Après les 7 leçons gratuites, c'est un abonnement ou un achat unique. Elle n'existe pas sur Android et n'enseigne que le serbe.</li>"
+                 "</ul>"
+                 "<p>La plupart de ces apps se commencent gratuitement. Essayez-en deux pendant une semaine, et gardez celle que vous ouvrez sans vous forcer.</p>"),
+                ("Ce qu'une app ne fera pas à votre place",
+                 "<p>Aucune app ne remplace quelqu'un à qui parler. Appelez une tante, écrivez à un cousin, commandez en serbe quand vous êtes là-bas : c'est là que les leçons commencent à rester.</p>"
+                 "<p>Si vous aimez les livres et lisez l'anglais, <em>Bosnian, Croatian, Serbian, a Textbook</em>, de Ronelle Alexander et Ellen Elias-Bursać, donne ses dialogues dans les trois langues, avec le serbe dans les deux alphabets. Et si c'est pour un enfant, j'ai écrit un guide à part : <a href=\"/fr/guides/apprendre-le-serbe-a-son-enfant/\">apprendre le serbe à son enfant quand on vit en France</a>.</p>"),
+            ],
+            "faq": [
+                ("Peut-on apprendre le croate sur Duolingo ?",
+                 "Non. Au 31 décembre 2026, Duolingo n'a pas de cours de croate, ni depuis le français, ni depuis une autre langue. Ling, Drops, Qlango et Mango Languages enseignent le croate."),
+                ("Peut-on apprendre le bosniaque sur Duolingo ?",
+                 "Non. Au 31 décembre 2026, Duolingo n'a pas de cours de bosniaque. Ling, Drops et Qlango l'enseignent parmi d'autres langues, et l'app Bosanski, en anglais, n'enseigne que le bosniaque."),
+                ("Duolingo va-t-il ajouter le serbe ?",
+                 "Rien de public ne le dit au 31 décembre 2026. Et des bénévoles ne peuvent plus créer un cours eux-mêmes : Duolingo a arrêté son programme de bénévoles en mars 2021."),
+                ("Babbel ou Busuu enseignent-ils le serbe ?",
+                 "Non. Au 31 décembre 2026, ni l'un ni l'autre ne cite le serbe, le croate ou le bosniaque parmi les langues enseignées."),
+                ("Peut-on apprendre le serbe gratuitement ?",
+                 "Oui, jusqu'à un certain point. Qlango donne 3 leçons par jour avec de la publicité, LENGO garde ses fonctions de base gratuites, et Mango Languages est gratuit avec les bibliothèques qui y sont abonnées. Les autres se commencent gratuitement : 2 unités sur Ling, la première unité sur AJDE, les 7 premières leçons sur Ježko."),
             ],
         },
     },
